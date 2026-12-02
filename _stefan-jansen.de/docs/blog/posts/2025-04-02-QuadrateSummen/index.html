@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Stefan Jansen">
+<meta name="description" content="Reacher-Zahlen sind Zahlen n, deren Ziffern man summiert und das Ergebnis mit einer Potenz m potenziert, so dass sich wieder die Zahl n selbst ergibt.">
+
+<title>Reacher-Zahlen – Homepage</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../../">
+<link href="../../../../favicon.png" rel="icon" type="image/png">
+<script src="../../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../../site_libs/bootstrap/bootstrap-abaffcfe23a7b6a94d41ec4be9598498.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
+  }
+}</script>
+<meta property="og:title" content="Reacher-Zahlen – Homepage">
+<meta property="og:description" content="Reacher-Zahlen sind Zahlen \(n\), deren Ziffern man summiert und das Ergebnis mit einer Potenz \(m\) potenziert, so dass sich wieder die Zahl \(n\) selbst ergibt.">
+<meta property="og:image" content="https://www.stefan-jansen.de/bilder/Reacher_Zahlen.png">
+<meta property="og:site_name" content="Homepage">
+<meta property="og:image:height" content="131">
+<meta property="og:image:width" content="448">
+<meta name="twitter:title" content="Reacher-Zahlen – Homepage">
+<meta name="twitter:description" content="Reacher-Zahlen sind Zahlen \(n\), deren Ziffern man summiert und das Ergebnis mit einer Potenz \(m\) potenziert, so dass sich wieder die Zahl \(n\) selbst ergibt.">
+<meta name="twitter:image" content="https://www.stefan-jansen.de/bilder/Reacher_Zahlen.png">
+<meta name="twitter:image-height" content="131">
+<meta name="twitter:image-width" content="448">
+<meta name="twitter:card" content="summary_large_image">
+</head><body class="nav-fixed fullcontent quarto-light"><div class="hero-blog"> 
+  <div class="hero-text"> 
+      Blog
+  </div>
+</div>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../../styles.css">
+
+
+
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../../../bilder/SJ-Balken.png" alt="" class="navbar-logo light-content">
+    <img src="../../../../bilder/SJ-Balken.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../../../index.html">
+    <span class="navbar-title">Homepage</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Suchen"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navigation umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../index.html"> 
+<span class="menu-text">Start</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../docs/blog/index.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-skripte" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Skripte</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-skripte">    
+        <li>
+    <a class="dropdown-item" href="https://www.stefan-jansen.de/wipsy/da" target="_blank"><i class="bi bi-clipboard2-data" role="img">
+</i> 
+ <span class="dropdown-text">Wirtschaftsmathematik (WP)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://www.stefan-jansen.de/wipsy/tse" target="_blank"><i class="bi bi-person-lines-fill" role="img">
+</i> 
+ <span class="dropdown-text">Testdesign Übersicht (WP)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://www.stefan-jansen.de/datascience/da" target="_blank"><i class="bi bi-graph-up" role="img">
+</i> 
+ <span class="dropdown-text">Data Analytics (DS)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../docs/links/index.html"> 
+<span class="menu-text">Links</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-musik" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Musik</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-musik">    
+        <li>
+    <a class="dropdown-item" href="../../../../docs/jz/index.html"><i class="bi bi-boombox" role="img">
+</i> 
+ <span class="dropdown-text">Jansen / Zeileis Compilations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../docs/jahreshits/index.html"><i class="bi bi-vinyl-fill" role="img">
+</i> 
+ <span class="dropdown-text">Jahreshits</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://www.discogs.com/user/sonobox/collection?page=1&amp;limit=250" target="_blank"><i class="bi bi-disc" role="img">
+</i> 
+ <span class="dropdown-text">discogs</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-latein" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Latein</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-latein">    
+        <li>
+    <a class="dropdown-item" href="../../../../docs/latein/vokabeltrainer/index.html"><i class="bi bi-bullseye" role="img">
+</i> 
+ <span class="dropdown-text">Vokabeln lernen</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../docs/latein/grammatik/index.html"><i class="bi bi-journal-check" role="img">
+</i> 
+ <span class="dropdown-text">Grammatik lernen</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../docs/latein/arenalatina.html"><i class="bi bi-shield-shaded" role="img">
+</i> 
+ <span class="dropdown-text">Arena Latina</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sonstiges" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sonstiges</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sonstiges">    
+        <li>
+    <a class="dropdown-item" href="https://boardgamegeek.com/collection/user/jansenstelau" target="_blank"><i class="bi bi-dice-5" role="img">
+</i> 
+ <span class="dropdown-text">Brettspiele</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../docs/sonstiges/spiele/Tauris-ST.html" target="_blank"><i class="bi bi-minecart-loaded" role="img">
+</i> 
+ <span class="dropdown-text">Tauris (Atari ST, 1986)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="../../../../docs/vita/index.html" title="Vita" class="quarto-navigation-tool px-1" aria-label="Vita" target="_blank"><i class="bi bi-person-circle"></i></a>
+    <a href="../../../../docs/kontakt/index.html" title="Kontakt" class="quarto-navigation-tool px-1" aria-label="Kontakt" target="_blank"><i class="bi bi-envelope"></i></a>
+    <a href="https://tinyurl.com/sonobox" title="Mein Youtube Kanal" class="quarto-navigation-tool px-1" aria-label="Mein Youtube Kanal" target="_blank"><i class="bi bi-youtube"></i></a>
+    <a href="https://tinyurl.com/sonobox02" title="mastadon" class="quarto-navigation-tool px-1" aria-label="mastadon" target="_blank"><i class="bi bi-mastodon"></i></a>
+    <a href="https://buymeacoffee.com/sonobox" title="Buy Me A Coffee!" class="quarto-navigation-tool px-1" aria-label="Buy Me A Coffee!" target="_blank"><i class="bi bi-cup-hot-fill"></i></a>
+    <a href="https://github.com/sonobox" title="GitHub" class="quarto-navigation-tool px-1" aria-label="GitHub" target="_blank"><i class="bi bi-github"></i></a>
+    <a href="../../../../docs/disclaimer/index.html" title="Haftungsausschluss" class="quarto-navigation-tool px-1" aria-label="Haftungsausschluss"><i class="bi bi-exclamation-triangle"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Reacher-Zahlen</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Mathematik</div>
+    <div class="quarto-category">Reacher-Zahlen</div>
+    <div class="quarto-category">Quadratzahlen</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Reacher-Zahlen sind Zahlen <span class="math inline">\(n\)</span>, deren Ziffern man summiert und das Ergebnis mit einer Potenz <span class="math inline">\(m\)</span> potenziert, so dass sich wieder die Zahl <span class="math inline">\(n\)</span> selbst ergibt.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor:in</div>
+    <div class="quarto-title-meta-contents">
+             <p>Stefan Jansen </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Veröffentlichungsdatum</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2. April 2025</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Im letzten Eintrag habe ich kurz über die Zahl 2025 geschrieben, die viele tolle Eigenschaften hat, unter anderem die Eigenschaft, dass <span class="math inline">\((20+25)^2 = 2025\)</span> ist. Im Zuge dessen habe ich mich gefragt, welche weiteren vierstelligen Jahreszahlen diese Eigenschaft haben. Dazu habe ich mir ein kleines (nicht sehr elegantes) R-Programm geschrieben, das die gewünschten vierstelligen Zahlen liefert.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span>(TH <span class="cf">in</span> <span class="dv">10</span><span class="sc">:</span><span class="dv">99</span>) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span>(ZE <span class="cf">in</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">99</span>) {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span>((TH<span class="sc">+</span>ZE)<span class="sc">^</span><span class="dv">2</span> <span class="sc">==</span> (TH<span class="sc">*</span><span class="dv">100</span> <span class="sc">+</span> ZE)) {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">print</span>(TH<span class="sc">*</span><span class="dv">100</span> <span class="sc">+</span> ZE)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2025
+[1] 3025
+[1] 9801</code></pre>
+</div>
+</div>
+<p>Schon 1917 wurde mit dem <a href="https://archive.org/details/AmusementsInMathematicspdf/page/n29/mode/2up?view=theater" class="external" target="_blank">Problem 113 - The Torn Number</a> von Henry Ernest Dudeney ein derartiges Probelm publiziert. Dank Computern ist die Suche nach solchen Zahlen nicht mehr schwierig.</p>
+<p>Ich fand es nun naheliegend zu fragen, ob es noch mehr solcher Zahlen gibt, die diese oder eine ähnliche Eigenschaft haben. Der allgemeinste (sinnvolle) Fall der mir eingefallen ist wäre eine <span class="math inline">\(k\)</span>-stellige Zahl, die man in beliebig viele Teile zerschneidet deren Summe zu einer beliebigen natürlichen Potenz wieder die Zahl selbst ist. Da das doch sehr allgemein und relativ wenig strukturiert ist, habe ich mich entschieden mir ein paar Spezialfälle anzusehen. Man könnte das nun auch in verschiedenen Zahlensyetemen untersuchen, aber das fürht dann wirklich zu weit :-).</p>
+<section id="geraden-anzahl-2k-ziffern-jeder-summand-hat-k-stellen-exponent-ist-2." class="level3">
+<h3 class="anchored" data-anchor-id="geraden-anzahl-2k-ziffern-jeder-summand-hat-k-stellen-exponent-ist-2.">Geraden Anzahl <span class="math inline">\(2k\)</span> Ziffern, jeder Summand hat <span class="math inline">\(k\)</span> Stellen, Exponent ist <span class="math inline">\(2\)</span>.</h3>
+<p>Der erste (sehr nahe liegende Fall) sind Zahlen mit einer geraden Anzahl Ziffern <span class="math inline">\(2k\)</span>, wobei <span class="math inline">\(k\)</span> eine natürliche Zahl ist. Dies wäre die <em>natürliche</em> Erweiterung von unserem Jahreszahl-Problem. Wir suchen also Zahlen, die folgende Eigenschaft haben</p>
+<p><span class="math display">\[\begin{align*}
+n_1n_2n_3\cdots n_{2k} = (n_1n_2\cdots n_{k} + n_{k+1}n_{k+2}\cdots n_{2k})^2
+\end{align*}\]</span></p>
+<p>wobei <span class="math inline">\(n_i\)</span> jeweils Ziffern sind und <span class="math inline">\(n_1 \neq 0\)</span> sein soll. Man könnte argumentieren, dass auch <span class="math inline">\(n_{k+1} \neq 0\)</span> sein sollte, aber ich lasse diese Zahlen mal.</p>
+<div class="columns">
+<div class="column" style="width:47%;">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">k</th>
+<th style="text-align: left;">Zahlen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">81</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">2025</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">3025</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">9801</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">494209</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">998001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">24502500</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">25502500</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">52881984</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">60481729</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">99980001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">6049417284</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:5%;">
+
+</div><div class="column" style="width:47%;">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">k</th>
+<th style="text-align: left;">Zahlen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">6832014336</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">9048004641</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">9999800001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">101558217124</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">108878221089</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">123448227904</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">127194229449</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">152344237969</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">213018248521</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">217930248900</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">249500250000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">250500250000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Man kann schon erkennen, dass es Muster gibt: so scheinen die Zahlen der Form:</p>
+<p><span class="math display">\[\begin{align*}
+\underbrace{9....9}_{k-1 \text{ mal}}8\underbrace{0....0}_{k-1 \text{ mal}}1
+\end{align*}\]</span></p>
+<p>immer diese Eigenschaft zu haben. Wobei <span class="math inline">\(k=1\)</span> die <span class="math inline">\(81\)</span> liefert, die auch die Eigenschaft hat, dass <span class="math inline">\((8+1)^2 = 81\)</span> ist.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Satz
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Es gibt unendliche viele Zahlen mit <span class="math inline">\(2k\)</span> Stellen, so dass die ersten <span class="math inline">\(k\)</span>-Stellen addiert zu den zweiten <span class="math inline">\(k\)</span>-Stellen quadriert die Zahl selbst gibt. DAs sind die Zahlen der Form:</p>
+<p><span class="math display">\[\begin{align*}
+(10^k-2)\cdot 10^k + 1 &amp; = (10^{2k}-2 \cdot 10^{k} +1) \\ &amp; = (10^n -k)^2
+\end{align*}\]</span></p>
+</div>
+</div>
+</section>
+<section id="reacher-zahlen-basis-10" class="level3">
+<h3 class="anchored" data-anchor-id="reacher-zahlen-basis-10">Reacher-Zahlen (Basis 10)</h3>
+<p>Bei den Reacher-Zahlen potenziert man die Summer aller Ziffern mit einer natürlichen Zahl und erhält die ursprüngliche Zahl. Man nennt die Zahlen Reacher-Zahlen, weil Jack Reacher in einem der Bücher von Lee Child die Zahl 81 mag, da diese das Quadrat der Summe ihrer Ziffern ist.</p>
+<p>Seien nun <span class="math inline">\(n_1, n_2, \cdots, n_k\)</span> Ziffern, wobei <span class="math inline">\(n_1 \neq 0\)</span> sein soll, und <span class="math inline">\(p \in \mathbb{N}\)</span> sei ein ganzzahliger, positiver Exponent.</p>
+<p>Schauen wir uns nun die Zahlen an, die die folgende Eigenschaft haben:</p>
+<p><span class="math display">\[\begin{align*}
+\overline{n_1n_2n_3\cdots n_k} = (n_1 + n_2 + n_3 + \cdots + n_k)^p
+\end{align*}\]</span></p>
+<p>wobei die linke Seite die Dezimaldarstellung der jeweiligen Zahl ist. Wie ich</p>
+<div class="{columns}">
+<div class="column" style="width:47%;">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Zahl</th>
+<th style="text-align: right;">Exponent <span class="math inline">\(p\)</span></th>
+<th style="text-align: right;">Ziffern <span class="math inline">\(k\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">alle</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">alle</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2401</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4913</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5832</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">17576</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19683</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">234256</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">390625</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">614656</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1679616</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">17210368</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="column" style="width:5%;">
+
+</div>
+<div class="column" style="width:47%;">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Zahl</th>
+<th style="text-align: right;">Exponent <span class="math inline">\(p\)</span></th>
+<th style="text-align: right;">Ziffern <span class="math inline">\(k\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">34012224</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">52521875</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">60466176</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">205962976</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">612220032</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8303765625</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10460353203</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">24794911296</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">27512614111</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">52523350144</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">68719476736</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">271818611107</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1174711139837</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2207984167552</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6722988818432</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20047612231936</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">72301961339136</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">248155780267521</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3904305912313344</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">45848500718449031</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">81920000000000000</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">17</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Bei der Suche nach den Zahlen stellt man schnell fest, dass es sehr zeitintensiv ist, jede Zahl auf die Eigenschaft zu überprüfen, zumal man ja jede der Zahl bis zu einem Exponenten <span class="math inline">\(m\)</span> prüfen müsste. Daher bin ich den umgekehrten Weg gegangen, der sehr viel einfacher ist: die Summe von <span class="math inline">\(n\)</span> Ziffern kann höchstens <span class="math inline">\(9n\)</span> sein, so dass man lediglich überprüfen muss, ob es für eine Zahl <span class="math inline">\(1 \le b \le 9n\)</span> einen Exponenten <span class="math inline">\(m\)</span> gibt, so dass</p>
+<ul>
+<li>die entstehende Zahl <span class="math inline">\(b^m\)</span> genau <span class="math inline">\(n\)</span> Ziffern hat, und</li>
+<li>die Summe der Ziffern der so entstandenen Zahl gleich <span class="math inline">\(b\)</span> ist.</li>
+</ul>
+<p>Den Fall <span class="math inline">\(b = 1\)</span> muss man nicht betrachten, da <span class="math inline">\(1^m = 1\)</span> für alle <span class="math inline">\(m \in \mathbb{N}\)</span> ist.</p>
+<p>Wie viele Zahlen muss man nun untersuchen, um beispielsweise alle 12-stelligen Zahlen Reacher-Zahlen zu finden?</p>
+<p>Für die 12-stelligen Zahlen müssen also nicht 900.000.000.000 Zahlen überprüft werden, sondern weniger als <span class="math inline">\(9 \cdot 12 \cdot 40 = 4320\)</span>, da <span class="math inline">\(2^{40}\)</span> schon 13-stellig ist.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacman)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">p_load</span>(gmp)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">scipen =</span> <span class="dv">9999</span>, <span class="at">digits=</span> <span class="dv">22</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ein Problem, das sich ergeben wird ist, dass R für <em>gewöhnliche</em> Rechnungen gemacht ist, nicht aber für riesige oder sehr kleine Zahlen. Daher laden wir das Paket <code>gmp</code>, was es ein wenig besser macht, wie das einfache Beispiel zeigt:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dv">71</span><span class="sc">^</span><span class="dv">9</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 45848500718449032</code></pre>
+</div>
+</div>
+<p>Offenbar kann die letzte Ziffer nicht stimmen (die muss ungerade sein!). Mit der Funktion <code>as.bigz()</code> aus dem Paket <code>gmp</code> kann man das Problem lösen:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.bigz</span>(<span class="dv">71</span>)<span class="sc">^</span><span class="fu">as.bigz</span>(<span class="dv">9</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Big Integer ('bigz') :
+[1] 45848500718449031</code></pre>
+</div>
+</div>
+<p>Die <code>options()</code> stellen ferner sicher, dass keine wissenschaftliche Schreibweise für große Zahlen genutzt wird und genügend Stellen angezeigt werden.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Funktion zum Berechnen der Quersumme:</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>sum_n <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {<span class="fu">sum</span>(<span class="fu">floor</span>(x <span class="sc">/</span> <span class="dv">10</span><span class="sc">^</span>(<span class="dv">0</span><span class="sc">:</span>(<span class="fu">nchar</span>(<span class="fu">as.character</span>(x)) <span class="sc">-</span> <span class="dv">1</span>))) <span class="sc">%%</span> <span class="dv">10</span>)}</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Die folgende Funktion gibt nun alle <code>n</code>-stelligen Reacher-Zahlen aus: in der Klammer steht der zugehörige Exponent.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>get_number <span class="ot">&lt;-</span> <span class="cf">function</span>(n, <span class="at">min.exp =</span> <span class="dv">2</span>){</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (basis <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span>(n<span class="sc">*</span><span class="dv">9</span>)){</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    k <span class="ot">&lt;-</span> <span class="fu">as.bigz</span>(min.exp) </span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    number <span class="ot">&lt;-</span> <span class="fu">as.bigz</span>(basis)<span class="sc">^</span><span class="fu">as.bigz</span>(k)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span>(number <span class="sc">&lt;</span> <span class="fu">as.bigz</span>(<span class="dv">10</span><span class="sc">^</span>(n<span class="sc">+</span><span class="dv">1</span>))){</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>      number <span class="ot">&lt;-</span> <span class="fu">as.bigz</span>(basis)<span class="sc">^</span><span class="fu">as.bigz</span>(k)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span>(<span class="fu">nchar</span>(<span class="fu">as.character</span>(number)) <span class="sc">==</span> n){</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>      S <span class="ot">&lt;-</span> <span class="fu">sum_n</span>(number)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span>(S <span class="sc">==</span> basis) {<span class="fu">cat</span>(<span class="fu">paste0</span>(number, <span class="st">" ("</span>,k,<span class="st">")</span><span class="sc">\n</span><span class="st"> "</span>))</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>                        <span class="cf">break</span>}</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>      }  </span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>     k <span class="ot">&lt;-</span> k<span class="sc">+</span><span class="dv">1</span>   </span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="fu">get_number</span>(<span class="dv">20</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>13744803133596058624 (10)
+ 19687440434072265625 (10)
+ 53861511409489970176 (10)
+ 73742412689492826049 (10)
+ </code></pre>
+</div>
+</div>
+<p>Das Programm ist sicher nicht das eleganteste, aber es macht in einem gewissen Rahmen das was es soll :-). Es gibt übrigens Leute, die sich noch sehr viel mehr Mühe gemacht haben diese Zahlen zu finden, und so findet man hier <a href="https://oeis.org/A023106/b023106.txt" class="external" target="_blank">oeis.org/A023106</a> eine Liste der ersten 1138 Reacher-Zahlen.</p>
+</section>
+<section id="was-kann-man-sonst-noch-machen" class="level3">
+<h3 class="anchored" data-anchor-id="was-kann-man-sonst-noch-machen">Was kann man sonst noch machen?</h3>
+<p>Man kann natürlich noch viel mehr machen, wenn man mag, zum Beispiel könnte man sich die Zahlen anschauen mit einer geraden Anzahl <span class="math inline">\(2k\)</span> Ziffern, jeder Summand hat <span class="math inline">\(n\)</span> Stellen, so wie bei unserem Eingangsproblem, aber man läßt nun auch beliebige Exponenten zu <span class="math inline">\(n \in \mathbb{N}\)</span>. Ein Beispiel dafür wäre <span class="math inline">\((10+00)^3 = 1000\)</span>. Oder Zahlen mit <span class="math inline">\(n\)</span> Stellen und beliebiges Trennen der Zahl ist zugelassen, der Exponent soll wieder <span class="math inline">\(2\)</span> sein oder gar beliebig. Ein Beispiel hierfür wäre <span class="math inline">\((10+0)^2 = 100\)</span>. Viel Spass beim Ausprobieren :-).</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script type="text/javascript">
+
+// replace cmd keyboard shortcut w/ control on non-Mac platforms
+const kPlatformMac = typeof navigator !== 'undefined' ? /Mac/.test(navigator.platform) : false;
+if (!kPlatformMac) {
+   var kbds = document.querySelectorAll("kbd")
+   kbds.forEach(function(kbd) {
+      kbd.innerHTML = kbd.innerHTML.replace(/⌘/g, '⌃');
+   });
+}
+
+// tweak headings in pymd
+document.querySelectorAll(".pymd span.co").forEach(el => {
+   if (!el.innerText.startsWith("#|")) {
+      el.style.fontWeight = 1000;
+   }
+});
+
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/www\.stefan-jansen\.de\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Stefan Jansen, 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

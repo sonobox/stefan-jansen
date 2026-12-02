@@ -1,0 +1,1828 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Homepage</title>
+<link>https://www.stefan-jansen.de/docs/blog/</link>
+<atom:link href="https://www.stefan-jansen.de/docs/blog/index.xml" rel="self" type="application/rss+xml"/>
+<description></description>
+<image>
+<url>https://www.stefan-jansen.de/bilder/SJ-Balken.png</url>
+<title>Homepage</title>
+<link>https://www.stefan-jansen.de/docs/blog/</link>
+</image>
+<generator>quarto-1.10.19</generator>
+<lastBuildDate>Sat, 10 Oct 2026 22:00:00 GMT</lastBuildDate>
+<item>
+  <title>Hyperoperationen</title>
+  <dc:creator>Stefan Jansen</dc:creator>
+  <link>https://www.stefan-jansen.de/docs/blog/posts/2026-11-15-Tetration/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Neulich habe ich im Internet die folgende Frage gelesen:</p>
+<p><strong>Was ist die größte Zahl, die man mit den Ziffern 1, 2 und 3 schreiben kann ?</strong></p>
+<p>Dabei dürfen keine Sonderzeichen wie <img src="https://latex.codecogs.com/png.latex?+">, <img src="https://latex.codecogs.com/png.latex?%5Ccdot"> oder <img src="https://latex.codecogs.com/png.latex?!"> verwendet werden. Stellt man die Frage einem Kind in der 3. Klasse, so ist die Antwort sicher 321, mein Sohn in der 9. Klasse ist schon auf die Idee gekommen Potenzen zu verwenden und meinte <img src="https://latex.codecogs.com/png.latex?2%5E%7B31%7D%20=%202%5C,147%5C,483%5C,648">, was sicher schon nicht schlecht ist. Tatsächlich ist aber <img src="https://latex.codecogs.com/png.latex?3%5E%7B21%7D=%2010%5C,460%5C,353%5C,203"> fast 5-mal so groß. Geht es aber vielleicht noch besser? Die Antwort ist ja und zwar nicht nur ein bisschen.</p>
+<section id="was-sind-hyperoperationen" class="level2">
+<h2 class="anchored" data-anchor-id="was-sind-hyperoperationen">Was sind Hyperoperationen?</h2>
+<p>Hyperoperationen formalisieren und verallgemeinern die Addition, die Multiplikation und das Potenzieren. Es gibt diverse Schreibweisen für diese Klasse von Operationen, eine davon ist die rekursiv definierte Funktion <img src="https://latex.codecogs.com/png.latex?H_n:%20%5Cmathbb%7BN%7D_0%20%5Ctimes%20%5Cmathbb%7BN%7D_0%20%5Cto%20%5Cmathbb%7BN%7D_0"> mit</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AH_n%20(a,%20b)%20=%20%5Cbegin%7Bcases%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20%20b%20+%201%20&amp;%20%20%5Ctext%7Bf%C3%BCr%20%7D%20n%20=%200%20%5C%5C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20a%20%20%20%20%20&amp;%20%20%5Ctext%7Bf%C3%BCr%20%7D%20n%20=%201%20%5Ctext%7B%20und%20%7D%20b%20=%200%20%5C%5C%0A%20%20%20%20%20%20%20%20%20%20%20%20%200%20%20%20%20%20&amp;%20%20%5Ctext%7Bf%C3%BCr%20%7D%20n%20=%202%20%5Ctext%7B%20und%20%7D%20b%20=%200%20%5C%5C%0A%20%20%20%20%20%20%20%20%20%20%20%20%201%20%20%20%20%20&amp;%20%20%5Ctext%7Bf%C3%BCr%20%7D%20n%20%5Cge%203%20%5Ctext%7B%20und%20%7D%20b%20=%200%20%5C%5C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20H_%7Bn-1%7D%20(a,%20H_n(a,%20b-1))%20&amp;%20%5Ctext%7Bsonst.%20%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20%5Cend%7Bcases%7D%0A"></p>
+<p>Schauen wir uns die obige Definition einmal für die ersten <img src="https://latex.codecogs.com/png.latex?n"> an.</p>
+<section id="h_0" class="level3">
+<h3 class="anchored" data-anchor-id="h_0"><img src="https://latex.codecogs.com/png.latex?H_0"></h3>
+<p>Offenbar ist <img src="https://latex.codecogs.com/png.latex?H_0"> unabhängig von <img src="https://latex.codecogs.com/png.latex?a"> Es gilt <img src="https://latex.codecogs.com/png.latex?H_0(a,%20b)%20=%20b%20+%201">, was einfach der <strong>Nachfolger</strong> von <img src="https://latex.codecogs.com/png.latex?b"> in den natürlichen Zahlen ist.</p>
+</section>
+<section id="h_1" class="level3">
+<h3 class="anchored" data-anchor-id="h_1"><img src="https://latex.codecogs.com/png.latex?H_1"></h3>
+<p>Für alle weiteren Stufen nutzen wir die Rekursion, dies ist die untersete Zeile der obigen Definition und ersetzen durch bereits bekannte Operationen um die neue Operation besser interpretieren zu können.</p>
+<p>Für <img src="https://latex.codecogs.com/png.latex?H_1"> ergibt sich damit <img src="https://latex.codecogs.com/png.latex?H_1(a,%200)%20=%20a"> und mit Nutzung der Rekursionsformel ergibt sich</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AH_1%20(a,b)%20=%20H_0(a,%20H_1(a,%20b-1))%20=%20H_1(a,%20b-1)%20+%201.%0A"> Iterieren wir dies nun <img src="https://latex.codecogs.com/png.latex?b"> mal, so erhalten wir den Ausdruck</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AH_1(a,%20b)%20=%20%5Cunderbrace%7BH_1(a,%200)%7D_%7Ba%7D%20+%20%5Cunderbrace%7B1%20+%201%20+%20%5Ccdots%20+%201%7D_%7Bb%20%5Ctext%7B%20mal%7D%7D%20=%20a%20+%20b%20%5Ccdot%201%20=%20a%20+%20b%0A"></p>
+<p>Damit ist <img src="https://latex.codecogs.com/png.latex?H_1"> die gewöhnliche <strong>Addition</strong> von zwei natürlichen Zahlen.</p>
+</section>
+<section id="h_2" class="level3">
+<h3 class="anchored" data-anchor-id="h_2"><img src="https://latex.codecogs.com/png.latex?H_2"></h3>
+<p>Vermutlich kann man schon erahnen, was <img src="https://latex.codecogs.com/png.latex?H_2"> ist. Wir fangen wieder mit der Rekursionsformel an.</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AH_2(a,%20b)%20=%20H_1(a,%20H_2(a,%20b-1))%20=%20a%20+%20H_2(a,%20b-1)%0A"></p>
+<p>Jede Iteration liefert ein weiteren Summanden <img src="https://latex.codecogs.com/png.latex?a">, so dass wir nach <img src="https://latex.codecogs.com/png.latex?b"> Iterationen den folgenden Ausdruck erhalten</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AH_2(a,%20b)%20=%20H_1(a,%20H_2(a,%20b-1))%20=%20%5Cunderbrace%7Ba%20+%20a%20+%20%5Ccdots%20+%20a%7D_%7Bb%20%5Ctext%7B%20mal%7D%7D%20+%20%5Cunderbrace%7BH_2(a,%200)%7D_%7B0%7D%20=%20a%20%5Ccdot%20b,%0A"> womit <img src="https://latex.codecogs.com/png.latex?H_2"> der <strong>Multiplikation</strong> von <img src="https://latex.codecogs.com/png.latex?a"> und <img src="https://latex.codecogs.com/png.latex?b"> entspricht.</p>
+</section>
+<section id="h_3" class="level3">
+<h3 class="anchored" data-anchor-id="h_3"><img src="https://latex.codecogs.com/png.latex?H_3"></h3>
+<p><img src="https://latex.codecogs.com/png.latex?%0AH_3(a,%20b)%20=%20H_2(a,%20H_3(a,%20b-1))%20=%20a%20%5Ccdot%20H_3(a,%20b-1)%0A"> und erhalten nach</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AH_3(a,%20b)%20=%20H_2(a,%20H_3(a,%20b-1))%20=%20%5Cunderbrace%7Ba%20%5Ccdot%20a%20%5Ccdot%20%5Ccdots%20%5Ccdot%20a%7D_%7Bb%20%5Ctext%7B%20mal%7D%7D%20%5Ccdot%20%5Cunderbrace%7BH_3(a,%200)%7D_%7B1%7D%20=%20a%5Eb%0A"></p>
+</section>
+<section id="tetration-h_4" class="level3">
+<h3 class="anchored" data-anchor-id="tetration-h_4">Tetration <img src="https://latex.codecogs.com/png.latex?H_4"></h3>
+<p>So langsam gehen und die aus der Schule bekannten Rechenoperationen aus, aber für <img src="https://latex.codecogs.com/png.latex?H_4"> können wir noch ein Gefühl entwickeln. Wir berechnen</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AH_4(a,%20b)%20=%20H_3(a,%20H_4(a,%20b-1))%20=%20a%5E%7BH_3(a,%20b-1)%7D%0A"> und erhalten nach <img src="https://latex.codecogs.com/png.latex?b">-maligem Anwenden der Regel</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AH_4(a,%20b)%20=%20H_3(a,%20H_4(a,%20b-1))%20=%20%5Cunderbrace%7Ba%5E%7Ba%5E%7B%5Ciddots%5E%7Ba%7D%7D%7D%7D_%7Bb%20%5Ctext%7B%20mal%7D%7D%20%5Ccdot%20%5Cunderbrace%7BH_4(a,%200)%7D_%7B1%7D%20=:%20%7B%7D%5E%7Bb%7Da%0A"> einen Potenzturm der Höhe <img src="https://latex.codecogs.com/png.latex?b">. Hier sei erwähnt, dass Potenzen rechtsassoziativ sind, also von rechts nach links zusammengefasst werden müssen. So ist</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A2%5E%7B3%5E2%7D%20%20=%202%5E%7B(3%5E2)%7D%20=%202%5E9%20=%20512%20%5Cquad%20%5Ctext%7Bim%20Gegensatz%20zu%7D%20%5Cquad%20(2%5E3)%5E2%20=%202%5E6%20=%2064.%0A"> Berechnen wir mal <img src="https://latex.codecogs.com/png.latex?H_4(3,4)">. Nach der obigen Formel ist das der Potenzturm</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AH_4(3,4)%20=%203%5E%7B3%5E%7B3%5E%7B3%7D%7D%7D%20=%203%5E%7B3%5E%7B27%7D%7D%20=%203%5E%7B7625597484987%7D%0A"> Dies ist eine Zahl mit <img src="https://latex.codecogs.com/png.latex?3%5C,638%5C,334%5C,640%5C,025"> Dezimalstellen! Zum Vergleich, die Anzahl der Atome im sichtbaren Universum sind weniger als <img src="https://latex.codecogs.com/png.latex?10%5E%7B90%7D"> was eine Zahl mit 90 Dezimalstellen ist. Wir sehen schon, dass Tetration sehr schnell gigantisch groß wird. Aber damit nicht genug. Betrachten wir die nächste Stufe, denn diese hat auch eine Schreibweise, die keine Sonderzeichen erfordert…</p>
+</section>
+<section id="pentation-h_5" class="level3">
+<h3 class="anchored" data-anchor-id="pentation-h_5">Pentation <img src="https://latex.codecogs.com/png.latex?H_5"></h3>
+<p><img src="https://latex.codecogs.com/png.latex?%0AH_5(a,%20b)%20=%20H_4(a,%20H_5(a,%20b-1))%20=%20%7B%7D%5E%7BH_3(a,%20b-1)%7Da%0A"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AH_5(a,%20b)%20=%20H_4(a,%20H_5(a,%20b-1))%20=%20%5Cunderbrace%7B%7B%7D%5E%7B%7B%7D%5E%7B%7B%7D%5Ea%20%5Cddots%20%7D%20a%7D%20a%7D_%7Bb%20%5Ctext%7B%20mal%7D%7D%20%5Ccdot%20%5Cunderbrace%7BH_5(a,%200)%7D_%7B1%7D%20=:%20%7B%7D_%7Bb%7Da%0A"></p>
+</section>
+</section>
+<section id="knuth-notation" class="level2">
+<h2 class="anchored" data-anchor-id="knuth-notation">Knuth Notation</h2>
+<p>Eine andere Notation ist die von Donald Knuth eingeführte <strong>Pfeil-Notation</strong>. Diese ist wie folgt definiert:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Aa%20%5Cuparrow%5Ek%20b%20=%20%5Cbegin%7Bcases%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20a%20%5Ccdot%20b%20&amp;%20%5Ctext%7Bfalls%20%7D%20k=0%20%5C%5C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20a%5Eb%20&amp;%20%5Ctext%7Bfalls%20%7D%20k=1%20%5C%5C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5E%7Bb%7Da%20&amp;%20%5Ctext%7Bfalls%20%7D%20k=2%20%5C%5C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20a%20%5Cuparrow%5E%7Bk-1%7D(a%20%5Cuparrow%5Ek%20(b-1))%20&amp;%20%5Ctext%7Bsonst%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5Cend%7Bcases%7D%0A"></p>
+<p>dabei ist:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Aa%20%5Cuparrow%5Ek%20n%20:=%20a%20%5Cunderbrace%7B%5Cuparrow%20%5Ccdots%20%5Cuparrow%7D_%7Bk%20%5Ctext%7B%20Kopien%7D%7D%20n.%0A"></p>
+<p>Vergleiche wir die beiden Definitionen, so sehen wir, dass diese gleich sind. Es gilt:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Aa%20%5Cuparrow%5Ek%20b%20=%20H_%7Bk+2%7D(a,%20b)%0A"></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Mathematik</category>
+  <category>Permutationen</category>
+  <category>Tetration</category>
+  <category>Hypewroperationen</category>
+  <guid>https://www.stefan-jansen.de/docs/blog/posts/2026-11-15-Tetration/</guid>
+  <pubDate>Sat, 10 Oct 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://www.stefan-jansen.de/bilder/tetration.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title>Fixpunktfreie Permutationen und Recontres-Zahlen</title>
+  <dc:creator>Stefan Jansen</dc:creator>
+  <link>https://www.stefan-jansen.de/docs/blog/posts/2026-05-02-FixpunktfreiePermutationen/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="problem" class="level2">
+<h2 class="anchored" data-anchor-id="problem">Problem</h2>
+<p>Vor einigen Jahren haben wir eine Klausuraufgabe gestellt bei der die Studentinnen und Studenten sechs Zuordnungen machen mussten: gegeben waren sechs Grafiken (A bis F), sowie sechs Datensätze (1 bis 6). Die Datensätzen sollen den zugehörigen Grafiken zugeordnet werden. Bei der Korrektur der Klausur fiel auf, dass es viele Studenten gab, die nur einen oder gar keine richtige Zuordnung gemacht haben. Dies waren offenbar die Studenten, die sich nicht vorbereitet haben… - aber darum soll es hier nicht gehen. Mir stellten sich die folgenden Fragen:</p>
+<ul>
+<li>Wenn jemand rät, wie groß ist die Wahrscheinlichkeit ein, zwei, drei, … richtige Lösungen zu haben? Das heißt, wie viele Möglichkeiten gibt es eine, zwei, drei, … richtige Zuordnungen zu machen?</li>
+<li>Wenn die Studenten und Studentinnen raten, wie viele richtige Zuordnungen haben diese im Durchschnitt?</li>
+<li>Wie schaut das Problem bei <img src="https://latex.codecogs.com/png.latex?n"> Zuordnungen aus?</li>
+</ul>
+<p>Aber fangen wir von vorne an.</p>
+</section>
+<section id="permutationen" class="level2">
+<h2 class="anchored" data-anchor-id="permutationen">Permutationen</h2>
+<p>Gegeben sind <img src="https://latex.codecogs.com/png.latex?n"> (unterscheidbaren) Elemente. Unter einer <strong>Permutation</strong> versteht man in der Stochastik eine Anordnung der <img src="https://latex.codecogs.com/png.latex?n"> Elemente. Dabei gibt es</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0An!%20&amp;%20:=%20%5Cprod_%7Bk=1%7D%5E%7Bn%7D%20k%20=%201%20%5Ccdot%202%20%5Ccdot%20%5Ccdots%20%5Ccdot%20n%0A%5Cend%7Baligned%7D%0A"></p>
+<p>verschiedene Anordnungen der <img src="https://latex.codecogs.com/png.latex?n"> Elemente.</p>
+<section id="beispiele" class="level4">
+<h4 class="anchored" data-anchor-id="beispiele">Beispiele</h4>
+<ul>
+<li><p>Die drei Buchstaben <em>ABC</em> können auf <img src="https://latex.codecogs.com/png.latex?3%20%5Ccdot%202%20%5Ccdot%201%20=%206"> verschiedene Weisen angeordnet werden <em>ABC</em>, <em>ACB</em>, <em>BAC</em>, <em>BCA</em>, <em>CAB</em> und <em>CBA</em>.</p></li>
+<li><p>Anagramme sind Permutationen. So ist <em>STAUBTUCH</em> eine Permutation von <em>BAUSCHUTT</em> und <em>MEHL</em> von <em>HELM</em>.</p></li>
+</ul>
+</section>
+</section>
+<section id="fixpunktfreie-permutationen-derangements" class="level2">
+<h2 class="anchored" data-anchor-id="fixpunktfreie-permutationen-derangements">Fixpunktfreie Permutationen (Derangements)</h2>
+<p>Unter einer <strong>fixpunktfreien Permutation</strong> (oder auch <strong>Derangement</strong>) versteht man eine Permutation bei der keines der Elemente an der ursprünglichen Stelle ist. So gibt es von <em>ABC</em> genau zwei fixpunktfreie Permutationen, nämlich <em>BCA</em> und <em>CAB</em>. Bei allen anderen Permutationen ist zumindest ein Element an der ursprünglichen Stelle.</p>
+<p>Die Anzahl der fixpunktfreien Permutationen <img src="https://latex.codecogs.com/png.latex?D_n"> wird auch als <strong>Subfakultät</strong> (Notation: <img src="https://latex.codecogs.com/png.latex?!n">) bezeichnet und kann wie folgt berechnet werden:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AD_n%20=%20!n%20=%20n!%20%5Csum_%7Bj%20=%200%7D%5E%7Bn%7D%20%5Cfrac%7B(-1)%5Ej%7D%7Bj!%7D%20=%20n!%5Cleft(%5Cfrac%7B1%7D%7B0!%7D%20-%20%5Cfrac%7B1%7D%7B1!%7D%20+%20%5Cfrac%7B1%7D%7B2!%7D%20-%20%5Cfrac%7B1%7D%7B3!%7D%20%5Ccdots%20%20%5Cright)%0A"></p>
+<p>Schauen wir uns die ersten 10 Fakultäten und Subfakultäten, sowie den Anteil der fixpunktfreien Permutationen an allen Permutationen einmal an.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 18%">
+<col style="width: 16%">
+<col style="width: 18%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><img src="https://latex.codecogs.com/png.latex?n"></th>
+<th style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?n!"></th>
+<th style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?D_n%20=%20!n"></th>
+<th style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7Bn!%7D%7B%5Cmathrm%7Be%7D%7D"></th>
+<th style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B!n%7D%7Bn!%7D"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="https://latex.codecogs.com/png.latex?1"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?1"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?0"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?0.3678..."></td>
+<td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?0"></td>
+</tr>
+<tr class="even">
+<td><img src="https://latex.codecogs.com/png.latex?2"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?2"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?1"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?0.3678..."></td>
+<td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?0.5"></td>
+</tr>
+<tr class="odd">
+<td><img src="https://latex.codecogs.com/png.latex?3"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?6"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?2"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?2.2072..."></td>
+<td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?0.%5Coverline%7B3%7D"></td>
+</tr>
+<tr class="even">
+<td><img src="https://latex.codecogs.com/png.latex?4"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?24"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?9"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?8.8291..."></td>
+<td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?0.375"></td>
+</tr>
+<tr class="odd">
+<td><img src="https://latex.codecogs.com/png.latex?5"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?120"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?44"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?44.1455..."></td>
+<td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?0.3%5Coverline%7B6%7D"></td>
+</tr>
+<tr class="even">
+<td><img src="https://latex.codecogs.com/png.latex?6"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?720"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?265"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?264.8731..."></td>
+<td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?0.3680%5Coverline%7B5%7D"></td>
+</tr>
+<tr class="odd">
+<td><img src="https://latex.codecogs.com/png.latex?7"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?5040"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?1854"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?1854.1123..."></td>
+<td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?0.36785714..."></td>
+</tr>
+<tr class="even">
+<td><img src="https://latex.codecogs.com/png.latex?8"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?40320"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?14833"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?14832.8990..."></td>
+<td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?0.36788194..."></td>
+</tr>
+<tr class="odd">
+<td><img src="https://latex.codecogs.com/png.latex?9"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?363880"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?133496"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?133496.0916..."></td>
+<td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?0.36787918..."></td>
+</tr>
+<tr class="even">
+<td><img src="https://latex.codecogs.com/png.latex?10"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?3638800"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?1334961"></td>
+<td style="text-align: right;"><img src="https://latex.codecogs.com/png.latex?1334960.9161..."></td>
+<td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?0.36787946..."></td>
+</tr>
+</tbody>
+</table>
+<p>Wir können erkennen, dass der Anteil der fixpunktfreien Permutationen von allen Permuatationen gegen einen festen Wert strebt, nämlich etwa 36.8 Prozent. Dies kommt daher, dass der Wert in der Klammer die Reihendarstellung von <img src="https://latex.codecogs.com/png.latex?%5Cmathrm%7Be%7D%5E%7B-1%7D"> ist, denn es gilt</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cmathrm%7Be%7D%5Ex%20=%20%5Clim%5Climits_%7Bn%5Cto%20%5Cinfty%7D%20%5Csum_%7Bk=0%7D%5E%7Bn%7D%5Cfrac%7Bx%5Ek%7D%7Bk!%7D%0A"> mit <img src="https://latex.codecogs.com/png.latex?x%20=-1"> ergibt sich die obige Reihe. Damit können wir die Anzahl der fixpunktfreien Permutationen für <img src="https://latex.codecogs.com/png.latex?n%20%5Cge%203"> leicht berechnen indem wir den Ausdruck <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7Bn!%7D%7B%5Cmathrm%7Be%7D%7D"> auf die nächste ganze Zahl runden.</p>
+<p>Gehen wir zu unserem Beispiel zurück und berechnen wie groß die Wahrscheinlichkeit ist bei zufälligem Zuordnen der 6 Grafiken keinen richtig zu haben, so ergibt sich mit Hilfe der obigen Formel:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0Ap%20&amp;%20=%20%5Cfrac%7B%5Ctext%7BAnzahl%20der%20fixpunktfreien%20Permutationen%7D%7D%7B%5Ctext%7BAnzahl%20aller%20Permutationen%7D%7D%20%5C%5C%0A%20%20&amp;%20=%20%5Cfrac%7B!6%7D%7B6!%7D%20%5C%5C%0A%20%20&amp;%20=%20%5Cfrac%7B1%7D%7B6!%7D%20%5Ccdot%206!%20%5Ccdot%20%5Csum_%7Bj%20=%200%7D%5E%7B6%7D%20%5Cfrac%7B(-1)%5Ej%7D%7Bj!%7D%20%5C%5C%0A%20%20&amp;%20=%201%20-%20%5Cfrac%7B1%7D%7B2%7D%20+%20%5Cfrac%7B1%7D%7B6%7D%20-%20%20%5Cfrac%7B1%7D%7B24%7D%20+%20%5Cfrac%7B1%7D%7B120%7D%20-%20%5Cfrac%7B1%7D%7B720%7D%20%5C%5C%20&amp;%20=%20%5Cfrac%7B53%7D%7B144%7D%20%20%5C%5C%20%20%20&amp;%20=%200,3680%5Coverline%7B5%7D%0A%5Cend%7Baligned%7D%0A"></p>
+<p>Interessant zu sehen ist nun, dass es ab <img src="https://latex.codecogs.com/png.latex?n=4"> in etwa egal ist wie viele Zuordnungen man machen sollen, die Wahrscheinlichkeit keine richtig zu haben bleibt bei etwa 37 Prozent.</p>
+<section id="noch-ein-beispiel" class="level4">
+<h4 class="anchored" data-anchor-id="noch-ein-beispiel">Noch ein Beispiel:</h4>
+<p>Beim Wichteln möchten wir eine fixpunktfreie Permutation der Teilnehmer haben, da sich keiner selbst beschenken soll. Beim klassischen Wichteln schreibt jeder seinen Namen auf einen Zettel. Diese werden eingesammelt und jeder zieht einen Zettel auf dem der Name der zu bewichtelnden Person steht. Offenbar kann man sich selbst ziehen und das ist wie wir oben gelernt haben gar nicht so unwahrscheinlich, da nur in etwa 37 Prozent der Fälle das Wichteln erfolgreich ist.</p>
+<p>Als Schlußbemerkung sei noch erwähnt, dass es für die Anzahl der fixpunktfreien Permutationen, den Derangements <img src="https://latex.codecogs.com/png.latex?D_n">, auch eine rekursive Formel gibt:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AD_n%20=%20(n-1)%20(D_%7Bn-1%7D%20+%20D_%7Bn-2%7D)%20%5Cqquad%20%5Ctext%7Bmit%7D%20%5Cqquad%20D_1%20=%200,%20%5Cquad%20D_2%20=%201%0A"></p>
+</section>
+</section>
+<section id="recontres-zahlen" class="level2">
+<h2 class="anchored" data-anchor-id="recontres-zahlen">Recontres-Zahlen</h2>
+<p>Die <strong>Recontres-Zahlen</strong> <img src="https://latex.codecogs.com/png.latex?D_%7Bn,k%7D"> geben die Anzahl der Permutationen einer Menge <img src="https://latex.codecogs.com/png.latex?n"> unterscheidbarer Elemente an, bei denen <img src="https://latex.codecogs.com/png.latex?k"> ihren ursprünglichen Platz behalten.</p>
+<p>Schauen wir uns am Beispiel <img src="https://latex.codecogs.com/png.latex?n%20=%204"> an. In der folgenden Tabelle sind alle 24 Permutationen der vier Buchstaben <strong>ABCD</strong> abgebildet. Die Fixpunkte sind fett geschrieben.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>ABCD</strong></td>
+<td style="text-align: left;"><strong>AB</strong>DC</td>
+<td style="text-align: left;"><strong>A</strong>CB<strong>D</strong></td>
+<td style="text-align: left;"><strong>A</strong>CDB</td>
+<td style="text-align: left;"><strong>A</strong>DBC</td>
+<td style="text-align: left;"><strong>A</strong>D<strong>C</strong>B</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BA<strong>CD</strong></td>
+<td style="text-align: left;">BADC</td>
+<td style="text-align: left;">BCA<strong>D</strong></td>
+<td style="text-align: left;">BCDA</td>
+<td style="text-align: left;">BDAC</td>
+<td style="text-align: left;">BD<strong>C</strong>A</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CAB<strong>D</strong></td>
+<td style="text-align: left;">CADB</td>
+<td style="text-align: left;">C<strong>B</strong>A<strong>D</strong></td>
+<td style="text-align: left;">C<strong>B</strong>DA</td>
+<td style="text-align: left;">CDAB</td>
+<td style="text-align: left;">CDBA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DABC</td>
+<td style="text-align: left;">DA<strong>C</strong>B</td>
+<td style="text-align: left;">D<strong>B</strong>AC</td>
+<td style="text-align: left;">D<strong>BC</strong>A</td>
+<td style="text-align: left;">DCAB</td>
+<td style="text-align: left;">DCBA</td>
+</tr>
+</tbody>
+</table>
+<p>Mit Hilfe von ein wenig Kombinatorik (Poincaré-Sylvester-Formel) kann man sich die folgende Formel zur Berechnung der Recontres-Zahlen überlegen:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0AD_%7Bn,k%7D%20&amp;%20=%20%5Cbinom%7Bn%7D%7Bk%7D%20(n-k)!%20%5Csum_%7Bj%20=%200%7D%5E%7Bn-k%7D%20%5Cfrac%7B(-1)%5Ej%7D%7Bj!%7D%20%5C%5C%0A%20%20%20%20%20%20%20%20&amp;%20=%20%5Cfrac%7Bn!%7D%7Bk!%7D%20%5Csum_%7Bj%20=%200%7D%5E%7Bn-k%7D%20%5Cfrac%7B(-1)%5Ej%7D%7Bj!%7D%0A%5Cend%7Baligned%7D%0A"></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">n↓ k➔</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">7</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">9</th>
+<th style="text-align: right;">10</th>
+<th style="text-align: right;">Summe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">6</td>
+<td style="text-align: right;">265</td>
+<td style="text-align: right;">264</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">720</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">7</td>
+<td style="text-align: right;">1854</td>
+<td style="text-align: right;">1855</td>
+<td style="text-align: right;">924</td>
+<td style="text-align: right;">315</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">5040</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">8</td>
+<td style="text-align: right;">14833</td>
+<td style="text-align: right;">14832</td>
+<td style="text-align: right;">7420</td>
+<td style="text-align: right;">2464</td>
+<td style="text-align: right;">630</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">40320</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">9</td>
+<td style="text-align: right;">133496</td>
+<td style="text-align: right;">133497</td>
+<td style="text-align: right;">66744</td>
+<td style="text-align: right;">22260</td>
+<td style="text-align: right;">5544</td>
+<td style="text-align: right;">1134</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">362880</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">10</td>
+<td style="text-align: right;">1334961</td>
+<td style="text-align: right;">1334960</td>
+<td style="text-align: right;">667485</td>
+<td style="text-align: right;">222480</td>
+<td style="text-align: right;">55650</td>
+<td style="text-align: right;">11088</td>
+<td style="text-align: right;">1890</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3628800</td>
+</tr>
+</tbody>
+</table>
+<p>Die <img src="https://latex.codecogs.com/png.latex?D_%7Bn,0%7D"> genau die Anzahl der fixpunktfreien Permutationen. Außerdem ist <img src="https://latex.codecogs.com/png.latex?D_%7Bn,n%7D%20=%201">, da es nur eine Möglichkeit gibt, dass alle Elemente am selben Platz sind und <img src="https://latex.codecogs.com/png.latex?D_%7Bn,n-1%7D%20=%200">, da es nicht möglich ist, dass nur ein Element den Platz ändert.</p>
+<section id="erwartungswert" class="level4">
+<h4 class="anchored" data-anchor-id="erwartungswert">Erwartungswert</h4>
+<p>Kommen wir noch einmal zu unserem ursprünglichen Problem zurück, nämlich der zufälligen Zuordnung von <img src="https://latex.codecogs.com/png.latex?n"> Objekten. Wir haben bereits geklärt, dass ab einer zufälligen Zuordnung von vier oder mehr Objekten die Wahrscheinlichkeit keines richtig zuzuordnen bei etwa 37.8 Prozent liegt. Eine Frage, die sich nun stellt ist:</p>
+<p><em>Wie groß ist der Erwartungswert der Anzahl richtiger Zuordnungen bei <img src="https://latex.codecogs.com/png.latex?n"> Objekten?</em></p>
+<p>Mit einer einfachen Überlegung kommt man bereits auf die richtige Antwort:</p>
+<ul>
+<li>Für jede Zuordnung ist die Wahrscheinlichkeit, dass diese richtig ist <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B1%7D%7Bn%7D">.</li>
+<li>Insgesamt sind es <img src="https://latex.codecogs.com/png.latex?n"> Zuordnungen.</li>
+</ul>
+<p>Damit ist der Erwartungswert für die Anzahl der richtigen Zuordnungen <img src="https://latex.codecogs.com/png.latex?n%20%5Ccdot%20%5Cfrac%7B1%7D%7Bn%7D%20=%201">.</p>
+<p>Mathematisch ist der Erwartungswert für die Zuordnungen der folgende Ausdruck:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AE(X)%20=%20%5Cfrac%7B1%7D%7Bn!%7D%20%5Csum_%7Bk=0%7D%5E%7Bn%7D%20k%20%5Ccdot%20D_%7Bn,k%7D%0A"></p>
+<ul>
+<li>Dabei bedeutet der Ausdruck <img src="https://latex.codecogs.com/png.latex?k%20%5Ccdot%20D_%7Bn,k%7D"> dass es insgesamt <img src="https://latex.codecogs.com/png.latex?D_%7Bn,k%7D"> verschiedene Möglichkeiten gibt <img src="https://latex.codecogs.com/png.latex?k"> Zuordnungen richtig zu haben.</li>
+<li>Teilen wir die Summe durch <img src="https://latex.codecogs.com/png.latex?n!">, also die Anzahl aller Möglichkeiten, so erhalten wir den Erwartungswert.</li>
+</ul>
+<section id="beispiel-n-2" class="level5">
+<h5 class="anchored" data-anchor-id="beispiel-n-2">Beispiel <img src="https://latex.codecogs.com/png.latex?n%20=%202">:</h5>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0AE(X)%20&amp;%20=%20%5Cfrac%7B1%7D%7B2!%7D%20%5Csum_%7Bk=0%7D%5E%7B2%7D%20k%20%5Ccdot%20D_%7B2,k%7D%20%5C%5C%0A%20%20%20%20%20%20&amp;%20=%20%5Cfrac%7B1%7D%7B2%7D%20%5Cleft(0%20%5Ccdot%20D_%7B2,0%7D%20+%201%20%5Ccdot%20D_%7B2,1%7D%20+%202%20%5Ccdot%20D_%7B2,2%7D%20%5Cright)%20%5C%5C%0A%20%20%20%20%20%20&amp;%20=%20%5Cfrac%7B1%7D%7B2%7D%20%5Ccdot%20%5Cleft(1%20%5Ccdot%200%20+%200%20%5Ccdot%201%20+%201%20%5Ccdot%202%20%5Cright)%20%5C%5C%0A%20%20%20%20%20%20&amp;%20=%201%0A%5Cend%7Baligned%7D%0A"></p>
+</section>
+<section id="beispiel-n-4" class="level5">
+<h5 class="anchored" data-anchor-id="beispiel-n-4">Beispiel <img src="https://latex.codecogs.com/png.latex?n%20=%204">:</h5>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0AE(X)%20&amp;%20=%20%5Cfrac%7B1%7D%7B4!%7D%20%5Csum_%7Bk=0%7D%5E%7B4%7D%20k%20%5Ccdot%20D_%7B4,k%7D%20%5C%5C%0A%20%20%20%20%20%20&amp;%20=%20%5Cfrac%7B1%7D%7B24%7D%20%5Ccdot%20%5Cleft(9%20%5Ccdot%200%20+%208%20%5Ccdot%201%20+%206%20%5Ccdot%202%20+%200%20%5Ccdot%203%20+%201%20%5Ccdot%204%5Cright)%20%5C%5C%0A%20%20%20%20%20%20&amp;%20=%20%5Cfrac%7B1%7D%7B24%7D%20%5Ccdot%2024%20%5C%5C%0A%20%20%20%20%20%20&amp;%20=%201%0A%5Cend%7Baligned%7D%0A"> Allgemein zu beweisen wäre dann</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AE(X)%20=%20%5Cfrac%7B1%7D%7Bn!%7D%20%5Csum_%7Bk=0%7D%5E%7Bn%7D%20k%20%5Ccdot%20D_%7Bn,k%7D%20=%201%20%5Cqquad%20%5Ctext%7Bf%C3%BCr%20alle%20%7D%20n%20%5Cge%201.%0A"></p>
+</section>
+</section>
+<section id="programm-zur-bestimmung-der-recontres-zahlen" class="level4">
+<h4 class="anchored" data-anchor-id="programm-zur-bestimmung-der-recontres-zahlen">Programm zur Bestimmung der Recontres-Zahlen</h4>
+<p>Zum Schluss des Abschnitts noch zwei kleine R-Programm zur Bestimmung der Recontres-Zahlen.</p>
+<ul>
+<li>Das erste Programm ist sehr ineffizient, da es explizit alle Permutationen bildet und die Recontres-Zahlen dann auszählt. Da die Fakultät sehr schnell wächst, dauert es ab etwa <img src="https://latex.codecogs.com/png.latex?n%20=%2010"> recht lange die Recontres-Zahlen auf diese Art zu bestimmen.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(pacman)</span>
+<span id="cb1-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">p_load</span>(gtools)</span>
+<span id="cb1-3"></span>
+<span id="cb1-4"></span>
+<span id="cb1-5">recontres <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(n) {</span>
+<span id="cb1-6"> x <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>n </span>
+<span id="cb1-7"> y <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">permutations</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">n=</span>n, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">r =</span> n, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">v =</span> x)</span>
+<span id="cb1-8"> rval <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">apply</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">t</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">t</span>(y)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span>x), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, sum) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span>  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">table</span>()</span>
+<span id="cb1-9"> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">return</span>(rval)</span>
+<span id="cb1-10">}</span>
+<span id="cb1-11"></span>
+<span id="cb1-12"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">recontres</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+  0   1   2   3   4   6 
+265 264 135  40  15   1 </code></pre>
+</div>
+</div>
+<ul>
+<li>Das zweite Programm nutzt explizit die Formeln zur Bestimmung der Recontres-Zahlen und ist daher sehr viel schneller.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">recontres2 <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(n) {</span>
+<span id="cb3-2"> Dnk <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(n,k) {</span>
+<span id="cb3-3">          anz <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>(n<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>k)</span>
+<span id="cb3-4">          <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factorial</span>(n)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factorial</span>(k)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>((<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span>anz<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factorial</span>(anz))</span>
+<span id="cb3-5"> }</span>
+<span id="cb3-6"></span>
+<span id="cb3-7"> rval <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>()</span>
+<span id="cb3-8"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span>(k <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>n){</span>
+<span id="cb3-9"> rval <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(rval, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Dnk</span>(n,k))  </span>
+<span id="cb3-10">} </span>
+<span id="cb3-11"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(rval) <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>n</span>
+<span id="cb3-12"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">return</span>(rval)</span>
+<span id="cb3-13">}</span>
+<span id="cb3-14"></span>
+<span id="cb3-15"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">recontres2</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">12</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        0         1         2         3         4         5         6         7 
+176214841 176214840  88107426  29369120   7342335   1468368    244860     34848 
+        8         9        10        11        12 
+     4455       440        66         0         1 </code></pre>
+</div>
+</div>
+</section>
+<section id="links-zu-verwandten-videos-folien" class="level3">
+<h3 class="anchored" data-anchor-id="links-zu-verwandten-videos-folien">Links zu verwandten Videos / Folien</h3>
+<ul>
+<li><a href="vorlesung_Weihnachten.pdf">Weihnachtsvorlesung 2025, TH Augsburg (pdf)</a></li>
+<li><a href="https://www.youtube.com/watch?v=pbXg5EI5t4c">Numberphile - Derangements (James Grime)</a>, <a href="https://www.youtube.com/watch?v=qYAWjIVY7Zw">( + Bonus)</a></li>
+<li><a href="https://www.youtube.com/watch?v=5kC5k5QBqcc">Numberphile - Secret Santa (Hannah Fry)</a></li>
+<li><a href="https://www.youtube.com/watch?v=ZWib5olGbQ0">Numberphile - Mathematical Way To Choose A Toilet (Ria Symonds)</a>, <a href="https://www.youtube.com/watch?v=XIOoCKO-ybQ">(+ Bonus)</a></li>
+<li><a href="https://oeis.org/wiki/Rencontres_numbers">Recontres Numbers, oeis.org</a></li>
+</ul>
+
+
+</section>
+</section>
+
+ ]]></description>
+  <category>Mathematik</category>
+  <category>Permutationen</category>
+  <category>Derangements</category>
+  <guid>https://www.stefan-jansen.de/docs/blog/posts/2026-05-02-FixpunktfreiePermutationen/</guid>
+  <pubDate>Fri, 01 May 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://www.stefan-jansen.de/bilder/permutation.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title>Zusammengesetzte Quadratzahlen</title>
+  <dc:creator>Stefan Jansen</dc:creator>
+  <link>https://www.stefan-jansen.de/docs/blog/posts/2025-04-04-ZusammengesetzteQuadrate/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Während meiner Schulzeit habe ich einmal am Bundeswettbewerb Mathematik teilgenommen, und in einer der ersten Runden gab es eine schöne Aufgabe, die mir in Erinnerung geblieben ist:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Aufgabe
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Die Zahl <img src="https://latex.codecogs.com/png.latex?1681=41%5E2"> ist eine Quadratzahl, die aus zwei Quadratzahlen <img src="https://latex.codecogs.com/png.latex?16%20=%204%5E2"> und <img src="https://latex.codecogs.com/png.latex?81%20=%209%5E2"> zusammengesetzt ist. Zeige, dass es unendlich viele solcher aus zwei gleich langen Quadratzahlen zusammengesetzten Quadratzahlen gibt.</p>
+</div>
+</div>
+<p>Dabei soll keine der Quadratzahlen mit einer <img src="https://latex.codecogs.com/png.latex?0"> beginnen, also <img src="https://latex.codecogs.com/png.latex?256036%20=%20506%5E2"> ist nicht erlaubt.</p>
+<p>Der Trick die Aufgabe zu lösen bestand darin ein Muster zu erkennen. Schauen wir uns die ersten der Zahlen mal an:</p>
+<table class="caption-top table">
+<caption>Tabelle der ersten Zahlen <img src="https://latex.codecogs.com/png.latex?Z">, die aus zwei gleichlangen Quadrtazahlen zusammengesetzt sind. Dabei ist <img src="https://latex.codecogs.com/png.latex?W_1"> die Wurzel der vorderen Hälfte von <img src="https://latex.codecogs.com/png.latex?Z"> und <img src="https://latex.codecogs.com/png.latex?W_2"> die Wurzel der hinteren Hälfte von <img src="https://latex.codecogs.com/png.latex?Z">.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?Z"></th>
+<th style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?%5Csqrt%7BZ%7D"></th>
+<th style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?W_1"></th>
+<th style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?W_2"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">49</td>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1681</td>
+<td style="text-align: left;">41</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">144400</td>
+<td style="text-align: left;">380</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">225625</td>
+<td style="text-align: left;">475</td>
+<td style="text-align: left;">15</td>
+<td style="text-align: left;">25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">324900</td>
+<td style="text-align: left;">570</td>
+<td style="text-align: left;">18</td>
+<td style="text-align: left;">30</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">24019801</td>
+<td style="text-align: left;">4901</td>
+<td style="text-align: left;">49</td>
+<td style="text-align: left;">99</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1587624025</td>
+<td style="text-align: left;">39845</td>
+<td style="text-align: left;">126</td>
+<td style="text-align: left;">155</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2371690000</td>
+<td style="text-align: left;">48700</td>
+<td style="text-align: left;">154</td>
+<td style="text-align: left;">300</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2528178961</td>
+<td style="text-align: left;">50281</td>
+<td style="text-align: left;">159</td>
+<td style="text-align: left;">281</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3132976729</td>
+<td style="text-align: left;">55973</td>
+<td style="text-align: left;">177</td>
+<td style="text-align: left;">277</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5198410000</td>
+<td style="text-align: left;">72100</td>
+<td style="text-align: left;">228</td>
+<td style="text-align: left;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6350496100</td>
+<td style="text-align: left;">79690</td>
+<td style="text-align: left;">252</td>
+<td style="text-align: left;">310</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">8122515625</td>
+<td style="text-align: left;">90125</td>
+<td style="text-align: left;">285</td>
+<td style="text-align: left;">125</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">249001998001</td>
+<td style="text-align: left;">499001</td>
+<td style="text-align: left;">499</td>
+<td style="text-align: left;">999</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10547295475600</td>
+<td style="text-align: left;">3247660</td>
+<td style="text-align: left;">1027</td>
+<td style="text-align: left;">2340</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">12232366350400</td>
+<td style="text-align: left;">3497480</td>
+<td style="text-align: left;">1106</td>
+<td style="text-align: left;">2520</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">14042257290000</td>
+<td style="text-align: left;">3747300</td>
+<td style="text-align: left;">1185</td>
+<td style="text-align: left;">2700</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">15976968294400</td>
+<td style="text-align: left;">3997120</td>
+<td style="text-align: left;">1264</td>
+<td style="text-align: left;">2880</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">18036499363600</td>
+<td style="text-align: left;">4246940</td>
+<td style="text-align: left;">1343</td>
+<td style="text-align: left;">3060</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">23073612250000</td>
+<td style="text-align: left;">4803500</td>
+<td style="text-align: left;">1519</td>
+<td style="text-align: left;">1500</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">25027247420176</td>
+<td style="text-align: left;">5002724</td>
+<td style="text-align: left;">1582</td>
+<td style="text-align: left;">2724</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">36633966760000</td>
+<td style="text-align: left;">6052600</td>
+<td style="text-align: left;">1914</td>
+<td style="text-align: left;">2600</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">48092491265625</td>
+<td style="text-align: left;">6934875</td>
+<td style="text-align: left;">2193</td>
+<td style="text-align: left;">1125</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">58660847767369</td>
+<td style="text-align: left;">7659037</td>
+<td style="text-align: left;">2422</td>
+<td style="text-align: left;">2787</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">61009002802276</td>
+<td style="text-align: left;">7810826</td>
+<td style="text-align: left;">2470</td>
+<td style="text-align: left;">1674</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">81054099030025</td>
+<td style="text-align: left;">9003005</td>
+<td style="text-align: left;">2847</td>
+<td style="text-align: left;">3005</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">85497762250000</td>
+<td style="text-align: left;">9246500</td>
+<td style="text-align: left;">2924</td>
+<td style="text-align: left;">1500</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">92294449000000</td>
+<td style="text-align: left;">9607000</td>
+<td style="text-align: left;">3038</td>
+<td style="text-align: left;">3000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1466124176580001</td>
+<td style="text-align: left;">38290001</td>
+<td style="text-align: left;">3829</td>
+<td style="text-align: left;">8751</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2499000199980001</td>
+<td style="text-align: left;">49990001</td>
+<td style="text-align: left;">4999</td>
+<td style="text-align: left;">9999</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">…</td>
+<td style="text-align: left;">…</td>
+<td style="text-align: left;">…</td>
+<td style="text-align: left;">…</td>
+</tr>
+</tbody>
+</table>
+<p>Die meisten der Paare sehen recht wild und relativ strukturlos aus. Aber es gibt ein relativ leicht zu erkennenden Muster, nämlcih die Quadratzahlen, die aus den Paaren der Form <img src="https://latex.codecogs.com/png.latex?(5%20%5Ccdot%2010%5E%7Bn%7D%20-%201)%5E2"> (also <img src="https://latex.codecogs.com/png.latex?4%5E2">, <img src="https://latex.codecogs.com/png.latex?49%5E2">, <img src="https://latex.codecogs.com/png.latex?499%5E2">, etc.) und <img src="https://latex.codecogs.com/png.latex?(10%5E%7Bn+1%7D%20-%201)%5E2"> (das sind <img src="https://latex.codecogs.com/png.latex?9%5E2">, <img src="https://latex.codecogs.com/png.latex?99%5E2">, <img src="https://latex.codecogs.com/png.latex?999%5E2">, etc.) zusammengesetzt sind.</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Balign*%7D%0A%5Cunderbrace%7B(5%20%5Ccdot%2010%5E%7Bn%7D%20-%201)%5E2%7D_%7B%5Ctext%7Bvordere%20Quadratzahl%7D%7D%20%20%5Ccdot%20%5Cunderbrace%7B10%5E%7B2n+2%7D%7D_%7B%5Ctext%7BVersatz%7D%7D%20+%20%5Cunderbrace%7B(10%5E%7Bn+1%7D%20-%201)%5E2%7D_%7B%5Ctext%7Bhintere%20Quadratzahl%7D%7D%20%20&amp;%20=%20(5%20%5Ccdot%2010%5E%7Bn%7D%20-%201)%5E2%20%5Ccdot%2010%5E%7B2(n+1)%7D%20%20+%2010%5E%7B2n+2%7D%20-%202%20%5Ccdot%2010%5E%7Bn+1%7D%20+1%20%5C%5C%20&amp;%20=%20%20(5%20%5Ccdot%2010%5E%7Bn%7D%20-%201)%5E2%20%5Ccdot%2010%5E%7B2(n+1)%7D%20+%2010%20%5Ccdot%2010%5E%7Bn%7D%20%5Ccdot%2010%5E%7Bn+1%7D%20-%202%20%5Ccdot%20%2010%5E%7Bn+1%7D%20+1%20%5C%5C%20&amp;%20=%20%20(5%20%5Ccdot%2010%5E%7Bn%7D%20-%201)%5E2%20%5Ccdot%2010%5E%7B2(n+1)%7D%20-%202%20%5Ccdot%20(5%20%5Ccdot%2010%5E%7Bn%7D%20-%201)%20%5Ccdot%2010%5E%7Bn+1%7D%20+%201%20%5C%5C%20&amp;%20=%20((5%20%5Ccdot%2010%5E%7Bn%7D%20-1)%5Ccdot%2010%5E%7Bn+1%7D%20+%201)%5E2%0A%5Cend%7Balign*%7D"></p>
+<p>Man kann nun noch überlegen, ob die Länge der Zahlen stimmt.</p>
+<ul>
+<li>Es gilt</li>
+</ul>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Balign*%7D%0A10%5E%7B2n+1%7D%20%3C%20(5%20%5Ccdot%2010%5E%7Bn%7D%20-%201)%5E2%20=%200.25%5Ccdot%2010%5E%7B2n+2%7D%20-%2010%5E%7Bn+1%7D%20+1%20%20%3C%2010%5E%7B2n+2%7D%0A%5Cend%7Balign*%7D"></p>
+<ul>
+<li>und analog</li>
+</ul>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Balign*%7D%0A10%5E%7B2n+1%7D%20%3C%20(10%5E%7Bn+1%7D%20-%201)%5E2%20=%2010%5E%7B2n+2%7D%20-%202%5Ccdot%2010%5E%7Bn+1%7D%20+1%20%3C%2010%5E%7B2n+2%7D.%0A%5Cend%7Balign*%7D"></p>
+<p>Damit haben beide Zahlen die Länge <img src="https://latex.codecogs.com/png.latex?2n+2">. Da die vordere Quadratzahl mit <img src="https://latex.codecogs.com/png.latex?10%5E%7B2n+2%7D"> multipliziert wird ist die entstehende Quadratzahl von der Länge <img src="https://latex.codecogs.com/png.latex?4n+4%20=%204(n+1)">.</p>
+<p>Interessant wäre zu wissen, ob es noch andere mehr oder minder einfach zu konstruierbare Zahlen dieser Art gibt. Gerne eine E-Mail an mich, wenn jemand eine Idee hat :-). Eine vollständigere Liste der Zahlen findet man hier, bzw. sind diese von dieser Seite aus verlink: <a href="https://oeis.org/A145848" class="external" target="_blank">https://oeis.org/A145848</a>.</p>
+
+
+
+ ]]></description>
+  <category>Mathematik</category>
+  <category>Quadratzahlen</category>
+  <guid>https://www.stefan-jansen.de/docs/blog/posts/2025-04-04-ZusammengesetzteQuadrate/</guid>
+  <pubDate>Fri, 04 Apr 2025 22:00:00 GMT</pubDate>
+  <media:content url="https://www.stefan-jansen.de/bilder/1681.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title>Reacher-Zahlen</title>
+  <dc:creator>Stefan Jansen</dc:creator>
+  <link>https://www.stefan-jansen.de/docs/blog/posts/2025-04-02-QuadrateSummen/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Im letzten Eintrag habe ich kurz über die Zahl 2025 geschrieben, die viele tolle Eigenschaften hat, unter anderem die Eigenschaft, dass <img src="https://latex.codecogs.com/png.latex?(20+25)%5E2%20=%202025"> ist. Im Zuge dessen habe ich mich gefragt, welche weiteren vierstelligen Jahreszahlen diese Eigenschaft haben. Dazu habe ich mir ein kleines (nicht sehr elegantes) R-Programm geschrieben, das die gewünschten vierstelligen Zahlen liefert.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span>(TH <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">99</span>) {</span>
+<span id="cb1-2">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span>(ZE <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">99</span>) {</span>
+<span id="cb1-3">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span>((TH<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span>ZE)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> (TH<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> ZE)) {</span>
+<span id="cb1-4">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">print</span>(TH<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> ZE)</span>
+<span id="cb1-5">    }</span>
+<span id="cb1-6">  }</span>
+<span id="cb1-7">}</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2025
+[1] 3025
+[1] 9801</code></pre>
+</div>
+</div>
+<p>Schon 1917 wurde mit dem <a href="https://archive.org/details/AmusementsInMathematicspdf/page/n29/mode/2up?view=theater" class="external" target="_blank">Problem 113 - The Torn Number</a> von Henry Ernest Dudeney ein derartiges Probelm publiziert. Dank Computern ist die Suche nach solchen Zahlen nicht mehr schwierig.</p>
+<p>Ich fand es nun naheliegend zu fragen, ob es noch mehr solcher Zahlen gibt, die diese oder eine ähnliche Eigenschaft haben. Der allgemeinste (sinnvolle) Fall der mir eingefallen ist wäre eine <img src="https://latex.codecogs.com/png.latex?k">-stellige Zahl, die man in beliebig viele Teile zerschneidet deren Summe zu einer beliebigen natürlichen Potenz wieder die Zahl selbst ist. Da das doch sehr allgemein und relativ wenig strukturiert ist, habe ich mich entschieden mir ein paar Spezialfälle anzusehen. Man könnte das nun auch in verschiedenen Zahlensyetemen untersuchen, aber das fürht dann wirklich zu weit :-).</p>
+<section id="geraden-anzahl-2k-ziffern-jeder-summand-hat-k-stellen-exponent-ist-2." class="level3">
+<h3 class="anchored" data-anchor-id="geraden-anzahl-2k-ziffern-jeder-summand-hat-k-stellen-exponent-ist-2.">Geraden Anzahl <img src="https://latex.codecogs.com/png.latex?2k"> Ziffern, jeder Summand hat <img src="https://latex.codecogs.com/png.latex?k"> Stellen, Exponent ist <img src="https://latex.codecogs.com/png.latex?2">.</h3>
+<p>Der erste (sehr nahe liegende Fall) sind Zahlen mit einer geraden Anzahl Ziffern <img src="https://latex.codecogs.com/png.latex?2k">, wobei <img src="https://latex.codecogs.com/png.latex?k"> eine natürliche Zahl ist. Dies wäre die <em>natürliche</em> Erweiterung von unserem Jahreszahl-Problem. Wir suchen also Zahlen, die folgende Eigenschaft haben</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Balign*%7D%0An_1n_2n_3%5Ccdots%20n_%7B2k%7D%20=%20(n_1n_2%5Ccdots%20n_%7Bk%7D%20+%20n_%7Bk+1%7Dn_%7Bk+2%7D%5Ccdots%20n_%7B2k%7D)%5E2%0A%5Cend%7Balign*%7D"></p>
+<p>wobei <img src="https://latex.codecogs.com/png.latex?n_i"> jeweils Ziffern sind und <img src="https://latex.codecogs.com/png.latex?n_1%20%5Cneq%200"> sein soll. Man könnte argumentieren, dass auch <img src="https://latex.codecogs.com/png.latex?n_%7Bk+1%7D%20%5Cneq%200"> sein sollte, aber ich lasse diese Zahlen mal.</p>
+<div class="columns">
+<div class="column" style="width:47%;">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">k</th>
+<th style="text-align: left;">Zahlen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">81</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">2025</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">3025</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">9801</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">494209</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">998001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">24502500</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">25502500</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">52881984</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">60481729</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">99980001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">6049417284</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:5%;">
+
+</div><div class="column" style="width:47%;">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">k</th>
+<th style="text-align: left;">Zahlen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">6832014336</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">9048004641</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">9999800001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">101558217124</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">108878221089</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">123448227904</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">127194229449</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">152344237969</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">213018248521</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">217930248900</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">249500250000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">250500250000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Man kann schon erkennen, dass es Muster gibt: so scheinen die Zahlen der Form:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Balign*%7D%0A%5Cunderbrace%7B9....9%7D_%7Bk-1%20%5Ctext%7B%20mal%7D%7D8%5Cunderbrace%7B0....0%7D_%7Bk-1%20%5Ctext%7B%20mal%7D%7D1%0A%5Cend%7Balign*%7D"></p>
+<p>immer diese Eigenschaft zu haben. Wobei <img src="https://latex.codecogs.com/png.latex?k=1"> die <img src="https://latex.codecogs.com/png.latex?81"> liefert, die auch die Eigenschaft hat, dass <img src="https://latex.codecogs.com/png.latex?(8+1)%5E2%20=%2081"> ist.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Satz
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Es gibt unendliche viele Zahlen mit <img src="https://latex.codecogs.com/png.latex?2k"> Stellen, so dass die ersten <img src="https://latex.codecogs.com/png.latex?k">-Stellen addiert zu den zweiten <img src="https://latex.codecogs.com/png.latex?k">-Stellen quadriert die Zahl selbst gibt. DAs sind die Zahlen der Form:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Balign*%7D%0A(10%5Ek-2)%5Ccdot%2010%5Ek%20+%201%20&amp;%20=%20(10%5E%7B2k%7D-2%20%5Ccdot%2010%5E%7Bk%7D%20+1)%20%5C%5C%20&amp;%20=%20(10%5En%20-k)%5E2%0A%5Cend%7Balign*%7D"></p>
+</div>
+</div>
+</section>
+<section id="reacher-zahlen-basis-10" class="level3">
+<h3 class="anchored" data-anchor-id="reacher-zahlen-basis-10">Reacher-Zahlen (Basis 10)</h3>
+<p>Bei den Reacher-Zahlen potenziert man die Summer aller Ziffern mit einer natürlichen Zahl und erhält die ursprüngliche Zahl. Man nennt die Zahlen Reacher-Zahlen, weil Jack Reacher in einem der Bücher von Lee Child die Zahl 81 mag, da diese das Quadrat der Summe ihrer Ziffern ist.</p>
+<p>Seien nun <img src="https://latex.codecogs.com/png.latex?n_1,%20n_2,%20%5Ccdots,%20n_k"> Ziffern, wobei <img src="https://latex.codecogs.com/png.latex?n_1%20%5Cneq%200"> sein soll, und <img src="https://latex.codecogs.com/png.latex?p%20%5Cin%20%5Cmathbb%7BN%7D"> sei ein ganzzahliger, positiver Exponent.</p>
+<p>Schauen wir uns nun die Zahlen an, die die folgende Eigenschaft haben:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Balign*%7D%0A%5Coverline%7Bn_1n_2n_3%5Ccdots%20n_k%7D%20=%20(n_1%20+%20n_2%20+%20n_3%20+%20%5Ccdots%20+%20n_k)%5Ep%0A%5Cend%7Balign*%7D"></p>
+<p>wobei die linke Seite die Dezimaldarstellung der jeweiligen Zahl ist. Wie ich</p>
+<div class="{columns}">
+<div class="column" style="width:47%;">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Zahl</th>
+<th style="text-align: right;">Exponent <img src="https://latex.codecogs.com/png.latex?p"></th>
+<th style="text-align: right;">Ziffern <img src="https://latex.codecogs.com/png.latex?k"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">alle</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">alle</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2401</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4913</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5832</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">17576</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19683</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">234256</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">390625</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">614656</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1679616</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">17210368</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="column" style="width:5%;">
+
+</div>
+<div class="column" style="width:47%;">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Zahl</th>
+<th style="text-align: right;">Exponent <img src="https://latex.codecogs.com/png.latex?p"></th>
+<th style="text-align: right;">Ziffern <img src="https://latex.codecogs.com/png.latex?k"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">34012224</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">52521875</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">60466176</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">205962976</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">612220032</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8303765625</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10460353203</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">24794911296</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">27512614111</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">52523350144</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">68719476736</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">271818611107</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1174711139837</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2207984167552</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6722988818432</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20047612231936</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">72301961339136</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">248155780267521</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3904305912313344</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">45848500718449031</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">81920000000000000</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">17</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Bei der Suche nach den Zahlen stellt man schnell fest, dass es sehr zeitintensiv ist, jede Zahl auf die Eigenschaft zu überprüfen, zumal man ja jede der Zahl bis zu einem Exponenten <img src="https://latex.codecogs.com/png.latex?m"> prüfen müsste. Daher bin ich den umgekehrten Weg gegangen, der sehr viel einfacher ist: die Summe von <img src="https://latex.codecogs.com/png.latex?n"> Ziffern kann höchstens <img src="https://latex.codecogs.com/png.latex?9n"> sein, so dass man lediglich überprüfen muss, ob es für eine Zahl <img src="https://latex.codecogs.com/png.latex?1%20%5Cle%20b%20%5Cle%209n"> einen Exponenten <img src="https://latex.codecogs.com/png.latex?m"> gibt, so dass</p>
+<ul>
+<li>die entstehende Zahl <img src="https://latex.codecogs.com/png.latex?b%5Em"> genau <img src="https://latex.codecogs.com/png.latex?n"> Ziffern hat, und</li>
+<li>die Summe der Ziffern der so entstandenen Zahl gleich <img src="https://latex.codecogs.com/png.latex?b"> ist.</li>
+</ul>
+<p>Den Fall <img src="https://latex.codecogs.com/png.latex?b%20=%201"> muss man nicht betrachten, da <img src="https://latex.codecogs.com/png.latex?1%5Em%20=%201"> für alle <img src="https://latex.codecogs.com/png.latex?m%20%5Cin%20%5Cmathbb%7BN%7D"> ist.</p>
+<p>Wie viele Zahlen muss man nun untersuchen, um beispielsweise alle 12-stelligen Zahlen Reacher-Zahlen zu finden?</p>
+<p>Für die 12-stelligen Zahlen müssen also nicht 900.000.000.000 Zahlen überprüft werden, sondern weniger als <img src="https://latex.codecogs.com/png.latex?9%20%5Ccdot%2012%20%5Ccdot%2040%20=%204320">, da <img src="https://latex.codecogs.com/png.latex?2%5E%7B40%7D"> schon 13-stellig ist.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(pacman)</span>
+<span id="cb3-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">p_load</span>(gmp)</span>
+<span id="cb3-3"></span>
+<span id="cb3-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">options</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">scipen =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9999</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">digits=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">22</span>)</span></code></pre></div></div>
+</div>
+<p>Ein Problem, das sich ergeben wird ist, dass R für <em>gewöhnliche</em> Rechnungen gemacht ist, nicht aber für riesige oder sehr kleine Zahlen. Daher laden wir das Paket <code>gmp</code>, was es ein wenig besser macht, wie das einfache Beispiel zeigt:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">71</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 45848500718449032</code></pre>
+</div>
+</div>
+<p>Offenbar kann die letzte Ziffer nicht stimmen (die muss ungerade sein!). Mit der Funktion <code>as.bigz()</code> aus dem Paket <code>gmp</code> kann man das Problem lösen:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.bigz</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">71</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.bigz</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Big Integer ('bigz') :
+[1] 45848500718449031</code></pre>
+</div>
+</div>
+<p>Die <code>options()</code> stellen ferner sicher, dass keine wissenschaftliche Schreibweise für große Zahlen genutzt wird und genügend Stellen angezeigt werden.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><span class="do" style="color: #5E5E5E;
+background-color: null;
+font-style: italic;">## Funktion zum Berechnen der Quersumme:</span></span>
+<span id="cb8-2"></span>
+<span id="cb8-3">sum_n <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(x) {<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">floor</span>(x <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nchar</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.character</span>(x)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>))) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%%</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>)}</span></code></pre></div></div>
+</div>
+<p>Die folgende Funktion gibt nun alle <code>n</code>-stelligen Reacher-Zahlen aus: in der Klammer steht der zugehörige Exponent.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1">get_number <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(n, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">min.exp =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>){</span>
+<span id="cb9-2">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> (basis <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>(n<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9</span>)){</span>
+<span id="cb9-3">    k <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.bigz</span>(min.exp) </span>
+<span id="cb9-4">    number <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.bigz</span>(basis)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.bigz</span>(k)</span>
+<span id="cb9-5">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">while</span>(number <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.bigz</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span>(n<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>))){</span>
+<span id="cb9-6">      number <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.bigz</span>(basis)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.bigz</span>(k)</span>
+<span id="cb9-7">      <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nchar</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.character</span>(number)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> n){</span>
+<span id="cb9-8">      S <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum_n</span>(number)</span>
+<span id="cb9-9">        <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span>(S <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> basis) {<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cat</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(number, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">" ("</span>,k,<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">")</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;"> "</span>))</span>
+<span id="cb9-10">                        <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">break</span>}</span>
+<span id="cb9-11">      }  </span>
+<span id="cb9-12">     k <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> k<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>   </span>
+<span id="cb9-13">    }</span>
+<span id="cb9-14">  }</span>
+<span id="cb9-15">}</span>
+<span id="cb9-16"></span>
+<span id="cb9-17"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">get_number</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>13744803133596058624 (10)
+ 19687440434072265625 (10)
+ 53861511409489970176 (10)
+ 73742412689492826049 (10)
+ </code></pre>
+</div>
+</div>
+<p>Das Programm ist sicher nicht das eleganteste, aber es macht in einem gewissen Rahmen das was es soll :-). Es gibt übrigens Leute, die sich noch sehr viel mehr Mühe gemacht haben diese Zahlen zu finden, und so findet man hier <a href="https://oeis.org/A023106/b023106.txt" class="external" target="_blank">oeis.org/A023106</a> eine Liste der ersten 1138 Reacher-Zahlen.</p>
+</section>
+<section id="was-kann-man-sonst-noch-machen" class="level3">
+<h3 class="anchored" data-anchor-id="was-kann-man-sonst-noch-machen">Was kann man sonst noch machen?</h3>
+<p>Man kann natürlich noch viel mehr machen, wenn man mag, zum Beispiel könnte man sich die Zahlen anschauen mit einer geraden Anzahl <img src="https://latex.codecogs.com/png.latex?2k"> Ziffern, jeder Summand hat <img src="https://latex.codecogs.com/png.latex?n"> Stellen, so wie bei unserem Eingangsproblem, aber man läßt nun auch beliebige Exponenten zu <img src="https://latex.codecogs.com/png.latex?n%20%5Cin%20%5Cmathbb%7BN%7D">. Ein Beispiel dafür wäre <img src="https://latex.codecogs.com/png.latex?(10+00)%5E3%20=%201000">. Oder Zahlen mit <img src="https://latex.codecogs.com/png.latex?n"> Stellen und beliebiges Trennen der Zahl ist zugelassen, der Exponent soll wieder <img src="https://latex.codecogs.com/png.latex?2"> sein oder gar beliebig. Ein Beispiel hierfür wäre <img src="https://latex.codecogs.com/png.latex?(10+0)%5E2%20=%20100">. Viel Spass beim Ausprobieren :-).</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Mathematik</category>
+  <category>Reacher-Zahlen</category>
+  <category>Quadratzahlen</category>
+  <guid>https://www.stefan-jansen.de/docs/blog/posts/2025-04-02-QuadrateSummen/</guid>
+  <pubDate>Tue, 01 Apr 2025 22:00:00 GMT</pubDate>
+  <media:content url="https://www.stefan-jansen.de/bilder/Reacher_Zahlen.png" medium="image" type="image/png" height="42" width="144"/>
+</item>
+<item>
+  <title>Warum 2025 ein gutes Jahr ist.</title>
+  <dc:creator>Stefan Jansen</dc:creator>
+  <link>https://www.stefan-jansen.de/docs/blog/posts/2025-01-05-2025/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>OK, der Titel mag irritieren: leider deutet im Moment wenig darauf hin, dass 2025 ein wirklich gutes Jahr wird: angefangen bei meiner Krankenkasse, die von mir fast 15% mehr haben möchte als noch 2024, über den designierten Präsidenten der USA bis hin zur Bundestagswahl im Februar. Aber es soll hier weder um Politik noch um meine Krankenkasse gehen, sondern um das Jahr 2025 bzw. einfach um die Zahl 2025 - aber was macht 2025 zu einer interessanten Zahl?</p>
+<ul>
+<li><p>2025 ist eine Quadratzahl, nämlich <img src="https://latex.codecogs.com/png.latex?2025%20=%2045%5E2">. Mit an Sicherheit grenzender Wahrscheinlichkeit ist das die einzige quadratische Jahreszahl für die meisten von uns, war die letzte doch <img src="https://latex.codecogs.com/png.latex?1936"> und die nächste wird erst wieder <img src="https://latex.codecogs.com/png.latex?2116"> sein.</p></li>
+<li><p>Als eine von nur drei vierstelligen Jahreszahlen hat 2025 die Eigenschaft, dass man sie in der Form <img src="https://latex.codecogs.com/png.latex?abcd%20=%20(ab+cd)%5E2"> schreiben kann, wobei <img src="https://latex.codecogs.com/png.latex?a,%20b,%20c"> und <img src="https://latex.codecogs.com/png.latex?d"> jeweils Ziffern sind und <img src="https://latex.codecogs.com/png.latex?a%20%5Cneq%200"> ist: <img src="https://latex.codecogs.com/png.latex?(20+25)%5E2%20=%202025">. Die beiden anderen vierstelligen Jahreszahlen, die diese Eigenschaft haben sind <img src="https://latex.codecogs.com/png.latex?3025=%20(30%20+%2025)%5E2"> und <img src="https://latex.codecogs.com/png.latex?9801%20=%20(98+01)%5E2">.</p></li>
+<li><p>2025 ist aber nicht einfach nur irgendeine Quadratzahl. 45 kann als die Summe der Zahlen von 1 bis 9 geschrieben werden und damit ist</p></li>
+</ul>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Balign*%7D%0A2025%20=%2045%5E2%20=%20(1+2+3+4+5+6+7+8+9)%5E2.%0A%5Cend%7Balign*%7D"></p>
+<p>Das eigentlich Schöne daran ist aber, dass man auch schreiben kann</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Balign*%7D%0A2025%20=%201%5E3%20+%202%5E3%20+%203%5E3%20+%204%5E3%20+%205%5E3%20+%206%5E3%20+%207%5E3%20+%208%5E3%20+%209%5E3.%0A%5Cend%7Balign*%7D"></p>
+<p>Das heißt <img src="https://latex.codecogs.com/png.latex?2025"> ist nicht nur das Quadrat der Summe der ersten neun natürlichen Zahlen, sondern auch noch die Summe deren Kuben!</p>
+<div class="columns">
+<div class="column" style="width:68%;">
+<p>Diese Eigenschaft gilt aber nicht nur für 2025, sondern allgemeiner und man kann zum Beispiel mit Hilfe der vollständigen Induktion zeigen, dass das Quadrat der Summe der ersten <img src="https://latex.codecogs.com/png.latex?n"> natürlchen Zahlen gleich der Summe deren Kuben ist. Rechts ist eine geometrische Veranschaulichung dessen.</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Balign*%7D%0A%5Cleft(%5Csum_%7Bi=1%7D%5En%20i%5Cright)%5E2%20=%20%5Csum_%7Bi=1%7D%5En%20i%5E3.%0A%5Cend%7Balign*%7D"></p>
+<p>Man nennt dies den <a href="https://de.wikipedia.org/wiki/Satz_von_Nikomachos" class="external" target="_blank">Satz von Nikomachos</a></p>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:30%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.stefan-jansen.de/bilder/Nicomachus.png" class="img-fluid figure-img"></p>
+<figcaption>Quelle: Wikipedia</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Vorsicht</span>Algebraischer Beweis mittels vollständiger Induktion
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Induktionsanfang <img src="https://latex.codecogs.com/png.latex?n=1"></strong></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Balign*%7D%0A%5Cleft(%5Csum_%7Bi=1%7D%5E1%20i%5Cright)%5E2%20&amp;%20=%20%5Csum_%7Bi=1%7D%5E1%20i%5E3%20%20%5Cquad%20%5Ciff%20%5Cquad%201%20=%201%5E3%20%5Cquad%20%5Ciff%20%5Cquad%201%20=%201.%0A%5Cend%7Balign*%7D"></p>
+<p>Das ist offenbar wahr.</p>
+<p><strong>Induktionsvoraussetzung</strong></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Balign*%7D%0A%5Cleft(%5Csum_%7Bi=1%7D%5En%20i%5Cright)%5E2%20=%20%5Csum_%7Bi=1%7D%5En%20i%5E3%0A%5Cend%7Balign*%7D"></p>
+<p><strong>Induktionsschritt</strong></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Balign*%7D%0A%5Cleft(%5Csum_%7Bi=1%7D%5E%7Bn+1%7D%20i%5Cright)%5E2%20&amp;%20=%20%5Cleft(%5Cleft(%5Csum_%7Bi=1%7D%5E%7Bn%7D%20i%20%5Cright)%20+%20(n+1)%20%5Cright)%5E2%20%5C%5C%20&amp;%20=%20%20%5Cleft(%5Csum_%7Bi=1%7D%5En%20i%5Cright)%5E2%20+%202(n+1)%5Csum_%7Bi=1%7D%5En%20i%20+%20(n+1)%5E2%20%5C%5C%20&amp;%20=%20%5Csum_%7Bi=1%7D%5En%20i%5E3%20+%20n(n+1)%5E2%20%20+%20(n+1)%5E2%20%5C%5C%20&amp;%20=%20%5Csum_%7Bi=1%7D%5En%20i%5E3%20+%20n%5E3%20+%203n%5E2%20+%203n%20+1%20%5C%5C%0A&amp;%20=%20%5Csum_%7Bi=1%7D%5En%20i%5E3%20+%20(n+1)%5E3%20%5C%5C%20&amp;%20=%20%5Csum_%7Bi=1%7D%5E%7Bn+1%7D%20i%5E3%0A%5Cend%7Balign*%7D"></p>
+<p>Im zweiten Schritt habe ich benutzt, dass für die Summe der ersten <img src="https://latex.codecogs.com/png.latex?n"> natürlichen Zahlen gilt</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Balign*%7D%0A%5Csum_%7Bi%20=%201%7D%5En%20=%20%5Cfrac%7B1%7D%7B2%7Dn(n+1),%0A%5Cend%7Balign*%7D"></p>
+<p>das Einstiegsbeispiel für die vollständige Induktion.</p>
+</div>
+</div>
+</div>
+<p>Die letzte Jahreszahl mit dieser Eigenschaft war <img src="https://latex.codecogs.com/png.latex?1296">, die nächste wird <img src="https://latex.codecogs.com/png.latex?3025"> sein <a href="https://oeis.org/A000537" class="external" target="_blank">OEIS, A000537</a>.</p>
+
+
+
+ ]]></description>
+  <category>Mathematik</category>
+  <guid>https://www.stefan-jansen.de/docs/blog/posts/2025-01-05-2025/</guid>
+  <pubDate>Sat, 04 Jan 2025 23:00:00 GMT</pubDate>
+  <media:content url="https://www.stefan-jansen.de/bilder/2025.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title>Playlist Night Of The Profs</title>
+  <dc:creator>Stefan Jansen</dc:creator>
+  <link>https://www.stefan-jansen.de/docs/blog/posts/2024-12-13-NightOfTheProfs/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p><a href="https://www.youtube.com/playlist?list=PLhPz8MVmrSiQy-X3y1eVEK1BNQM3UqsXm"><strong>Playlist auf Youtube</strong></a></p>
+<p><strong>Edwin Rosen</strong> – Leichter//Kälter<br>
+<strong>Kommando Elefant</strong> – Wir Sprengen Krokodile<br>
+<strong>European Sex</strong> – Helium<br>
+<strong>Metric</strong> – Gold Guns Girls<br>
+<strong>Fischerspooner</strong> – Emerge<br>
+<strong>The Fashion</strong> – Like Knives (Tiger Baby Remix)<br>
+<strong>The Sounds</strong> – Living In America<br>
+<strong>The Clash</strong> – Rock The Casbah<br>
+<strong>B-Movie</strong> – Nowhere Girl (7” Version)<br>
+<strong>Frittenbude</strong> – Und Täglich Grüßt Das Murmeltier<br>
+<strong>Brutalismus 3000</strong> – Die Liebe Kommt Nicht Aus Berlin<br>
+<strong>Whoppr</strong> – Nicht Tanzen<br>
+<strong>Resi Reiner</strong> – Naja, Geht So<br>
+<strong>Martha And The Muffins</strong> – Echo Beach<br>
+<strong>New Order</strong> – Blue Monday<br>
+<strong>The Sisters Of Mercy</strong> – This Corrosion (7” Version)<br>
+<strong>Ätna x Meute</strong> – Weirdo<br>
+<strong>European Sex</strong> – Fast Da<br>
+<strong>Edwin Rosen</strong> – Verschwende Deine Zeit<br>
+<strong>The Cure</strong> – Boys Don’t Cry<br>
+<strong>Je T’Aime</strong> — Give Me More Kohl<br>
+<strong>Grande Amore</strong> – Anos 20<br>
+<strong>John Foxx</strong> – Underpass<br>
+<strong>Rational Youth</strong> – Saturdays In Silesia<br>
+<strong>Stephan Eicher</strong> – Les Filles Du Limmatquai<br>
+<strong>Indochine</strong> – L’Aventurier<br>
+<strong>Die Ärzte</strong> – Demokratie<br>
+</p>
+<p><img src="https://www.stefan-jansen.de/bilder/notp2024-gruppe.jpg" class="img-fluid"></p>
+
+
+
+ ]]></description>
+  <category>Night Of The Profs</category>
+  <category>Playlist</category>
+  <guid>https://www.stefan-jansen.de/docs/blog/posts/2024-12-13-NightOfTheProfs/</guid>
+  <pubDate>Thu, 12 Dec 2024 23:00:00 GMT</pubDate>
+  <media:content url="https://www.stefan-jansen.de/bilder/2024_NoP_Flyer_216x111.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title>Night Of The Profs am 12.12.2024</title>
+  <dc:creator>Stefan Jansen</dc:creator>
+  <link>https://www.stefan-jansen.de/docs/blog/posts/2024-12-05-NightOfTheProfs/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Am Donnerstag, den 12.12.2024 findet wieder die <strong>Night Of The Profs</strong> in Augsburg statt. In den Clubs <em>Das Weiße Lamm</em>, <em>Soho Bar</em> und der <em>Kantine</em> legen Profs der Uniuversität Augsburg und der TH Augsburg auf.</p>
+<p><img src="https://www.stefan-jansen.de/bilder/2024_NoP_Plakat_426x600.jpg" class="img-fluid"></p>
+
+
+
+ ]]></description>
+  <category>Night Of The Profs</category>
+  <guid>https://www.stefan-jansen.de/docs/blog/posts/2024-12-05-NightOfTheProfs/</guid>
+  <pubDate>Sat, 07 Dec 2024 23:00:00 GMT</pubDate>
+  <media:content url="https://www.stefan-jansen.de/bilder/2024_NoP_Flyer_216x111.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title>Neue Homepage Online!</title>
+  <dc:creator>Stefan Jansen</dc:creator>
+  <link>https://www.stefan-jansen.de/docs/blog/posts/2024-11-26-NeueHomepage/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+
+ ]]></description>
+  <category>Homepage</category>
+  <guid>https://www.stefan-jansen.de/docs/blog/posts/2024-11-26-NeueHomepage/</guid>
+  <pubDate>Mon, 25 Nov 2024 23:00:00 GMT</pubDate>
+  <media:content url="https://www.stefan-jansen.de/bilder/SJ-Balken.png" medium="image" type="image/png" height="87" width="144"/>
+</item>
+</channel>
+</rss>

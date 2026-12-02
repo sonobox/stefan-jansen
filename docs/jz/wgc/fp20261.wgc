@@ -1,0 +1,97 @@
+<wgcompilation>
+  <title>Memories Of The Future Pop</title>
+  <season>Future Pop</season>
+  <number>2026.1</number>
+
+  <content>
+   <cd>
+    <track><artist>Covenant</artist>
+           <title>One World One Sky</title>
+           <year>2000</year>
+           <country>SE</country>
+    </track>
+    <track><artist>Apoptygma Berzerk</artist>
+           <title>Starsign</title>
+           <year>2000</year>
+           <country>NO</country>
+    </track>
+    <track><artist>VNV Nation</artist>
+           <title>Rubicon</title>
+           <year>1999</year>
+           <country>GB</country>
+    </track>
+    <track><artist>XPQ-21</artist>
+           <title>White And Alive (Club Version)</title>
+           <year>2002</year>
+           <country>DE</country>
+    </track>
+    <track><artist>Informatik</artist>
+           <title>The World Belongs To Us</title>
+           <year>2004</year>
+           <country>US</country>
+    </track>
+    <track><artist>Icon Of Coil</artist>
+           <title>Former Self</title>
+           <year>2000</year>
+           <country>NO</country>
+    </track>
+    <track><artist>Assemblage 23</artist>
+           <title>Disappoint</title>
+           <year>2001</year>
+           <country>US</country>
+    </track>
+    <track><artist>Rotersand</artist>
+           <title>Merging Oceans</title>
+           <year>2003</year>
+           <country>DE</country>
+    </track>
+    <track><artist>Lights Of Euphoria</artist>
+           <title>True Life</title>
+           <year>2003</year>
+           <country>DE</country>
+    </track>
+    <track><artist>Colony 5</artist>
+           <title>My World</title>
+           <year>2003</year>
+           <country>SE</country>
+    </track>
+    <track><artist>Neuroticfish</artist>
+           <title>Velocity</title>
+           <year>2000</year>
+           <country>DE</country>
+    </track>
+    <track><artist>Seabound</artist>
+           <title>Hooked</title>
+           <year>2001</year>
+           <country>DE</country>
+    </track>
+    <track><artist>Angels &amp; Agony</artist>
+           <title>Darkness (Outside Version)</title>
+           <year>2001</year>
+           <country>NL</country>
+    </track>
+    <track><artist>Culture Kultür</artist>
+           <title>Forever</title>
+           <year>2001</year>
+           <country>ES</country>
+    </track>
+    <track><artist>NamNamBulu</artist>
+           <title>Memories (Club Mix)</title>
+           <year>2003</year>
+           <country>CH</country>
+    </track>
+   </cd>  
+  </content>
+
+  <layout>
+    <cover front = "TRUE" small = "TRUE" inside = "TRUE" inlay = "TRUE" back = "TRUE" type = "jpg">fp20261</cover>
+    <fontsize>7</fontsize>
+    <frame>TRUE</frame>
+  </layout>
+
+  <meta>
+    <year>2026</year>
+    <month>12</month>
+    <by>Z</by>
+  </meta>
+</wgcompilation>
